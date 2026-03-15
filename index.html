@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web+ Digital Solutions | Diseño Web, SEO y Sistemas en Panamá</title>
+    <meta name="description" content="Impulsamos tu negocio en Panamá con sitios web corporativos, posicionamiento en Google Maps, Waze, y sistemas a medida. Desde 2017 brindando soluciones digitales premium.">
+    
+    <link rel="icon" type="image/png" href="images/logo.png">
+
+    <style>
+        /* Paleta de Colores y Variables */
+        :root {
+            --primary-bg: #0a0e17; /* Azul Noche Premium */
+            --secondary-bg: #111827; /* Gris Azulado Oscuro */
+            --accent: #00f2fe; /* Cian Eléctrico */
+            --accent-hover: #4facfe; /* Azul Suave */
+            --text-main: #e5e7eb;
+            --text-muted: #9ca3af;
+            --white: #ffffff;
+            --font-main: 'Poppins', sans-serif; /* Requiere importar o usar genérica */
+            --shadow-card: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Reset y Estilos Básicos */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fallback fino */
+            background-color: var(--primary-bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .section-title { font-size: 2.5rem; color: var(--white); text-align: center; margin-bottom: 1rem; }
+        .section-subtitle { text-align: center; color: var(--accent); font-weight: bold; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 4rem; display: block;}
+        span.highlight { color: var(--accent); }
+
+        /* Botones */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s ease-in-out;
+            border: none;
+        }
+        .btn-accent {
+            background: linear-gradient(45deg, var(--accent), var(--accent-hover));
+            color: var(--primary-bg);
+        }
+        .btn-accent:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,242,254,0.4); }
+
+        /* --- Header & Nav --- */
+        header {
+            background-color: rgba(17, 24, 39, 0.9);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo img { height: 50px; } /* Usar image_0.png */
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { font-size: 0.9rem; font-weight: 500; text-transform: uppercase; color: var(--text-main); }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+
+        /* --- Hero Slider --- */
+        .hero { margin-top: 80px; position: relative; overflow: hidden; height: 85vh; }
+        .slider-container { display: flex; transition: transform 0.7s ease-in-out; height: 100%; }
+        .slide { min-width: 100%; position: relative; display: flex; align-items: center; }
+        
+        /* Imágenes de Slider conceptuales integradas como background */
+        .slide-1 { background: url('images/slider-web.png') center/cover no-repeat; } /* Usar image_1.png */
+        .slide-2 { background: url('images/slider-seo.png') center/cover no-repeat; }  /* Usar image_2.png */
+        
+        .slide-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to right, rgba(10, 14, 23, 0.95), rgba(10, 14, 23, 0.3));
+        }
+        .slide-content { position: relative; z-index: 10; color: var(--white); max-width: 600px; padding-left: 50px; }
+        .slide-content h2 { font-size: 3.5rem; line-height: 1.2; margin-bottom: 20px; }
+        .slide-content p { font-size: 1.2rem; color: var(--text-main); margin-bottom: 30px; }
+
+        /* --- Servicios (Generic Grids) --- */
+        .servicios { padding: 100px 0; background-color: var(--secondary-bg); }
+        .servicios-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .servicio-card {
+            background-color: var(--primary-bg);
+            padding: 40px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.03);
+            transition: 0.3s;
+            text-align: center;
+        }
+        .servicio-card:hover { border-color: var(--accent); transform: translateY(-5px); }
+        .servicio-icon { font-size: 3rem; color: var(--accent); margin-bottom: 20px; }
+        .servicio-card h3 { color: var(--white); margin-bottom: 15px; font-size: 1.5rem; }
+        .servicio-card p { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* --- Planes de Precios (Detallado) --- */
+        .planes { padding: 100px 0; background-color: var(--primary-bg); }
+        .planes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; align-items: start; }
+        .plan-card {
+            background-color: var(--secondary-bg);
+            padding: 50px 40px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+            transition: 0.3s;
+        }
+        .plan-card.featured { border: 2px solid var(--accent); box-shadow: 0 0 20px rgba(0,242,254,0.15); }
+        .plan-badge {
+            position: absolute; top: -15px; right: 20px;
+            background: var(--accent); color: var(--primary-bg);
+            padding: 5px 15px; border-radius: 20px; font-weight: bold; font-size: 0.8rem; text-transform: uppercase;
+        }
+        .plan-card h3 { color: var(--white); font-size: 1.8rem; margin-bottom: 10px; }
+        .plan-desc { color: var(--text-muted); margin-bottom: 30px; font-size: 0.9rem; min-height: 50px;}
+        .plan-price { margin-bottom: 30px; }
+        .price-old { text-decoration: line-through; color: var(--text-muted); font-size: 1.2rem; }
+        .price-new { color: var(--accent); font-size: 3rem; font-weight: bold; }
+        .price-new span { font-size: 1rem; color: var(--text-main); font-weight: normal;}
+
+        .plan-features { border-top: 1px solid rgba(255,255,255,0.05); padding-top: 30px; margin-bottom: 40px; }
+        .plan-features li { color: var(--text-main); margin-bottom: 15px; display: flex; align-items: center; font-size: 0.95rem; }
+        .plan-features li::before { content: '✓'; color: var(--accent); margin-right: 10px; font-weight: bold; }
+        .plan-features li.not-included { color: var(--text-muted); opacity: 0.7; }
+        .plan-features li.not-included::before { content: '✕'; color: #ef4444; }
+
+        .price-disclaimer {
+            grid-column: 1 / -1; margin-top: 50px;
+            background-color: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; color: #fca5a5;
+            padding: 20px; border-radius: 8px; text-align: center; font-size: 0.9rem;
+        }
+
+        /* --- Portafolio --- */
+        .portafolio { padding: 100px 0; background-color: var(--secondary-bg); }
+        .portafolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .portfolio-item {
+            position: relative; overflow: hidden; border-radius: 8px;
+            height: 250px; border: 1px solid rgba(255,255,255,0.05);
+        }
+        .portfolio-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .portfolio-overlay {
+            position: absolute; bottom: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to top, rgba(10, 14, 23, 0.9), transparent);
+            display: flex; flex-direction: column; justify-content: flex-end;
+            padding: 20px; opacity: 0; transition: 0.3s;
+        }
+        .portfolio-item:hover img { transform: scale(1.1); }
+        .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+        .portfolio-overlay h4 { color: var(--white); font-size: 1.2rem; margin-bottom: 5px; }
+        .portfolio-overlay p { color: var(--accent); font-size: 0.8rem; text-transform: uppercase; }
+
+        /* --- Nosotros --- */
+        .nosotros { padding: 100px 0; background-color: var(--primary-bg); }
+        .nosotros-content { display: flex; align-items: center; gap: 50px; }
+        .nosotros-text { flex: 1; }
+        .nosotros-text p { color: var(--text-main); font-size: 1.1rem; margin-bottom: 20px; }
+        .nosotros-image { flex: 1; border-radius: 10px; overflow: hidden; border: 2px solid var(--accent); box-shadow: var(--shadow-card);}
+
+        /* --- Blog SEO Accordion --- */
+        .blog { padding: 100px 0; background-color: var(--secondary-bg); }
+        .accordion-item {
+            background-color: var(--primary-bg); margin-bottom: 15px;
+            border-radius: 5px; border: 1px solid rgba(255,255,255,0.03); overflow: hidden;
+        }
+        .accordion-header {
+            padding: 20px; color: var(--white); cursor: pointer;
+            display: flex; justify-content: space-between; align-items: center;
+            font-weight: bold; transition: 0.3s;
+        }
+        .accordion-header:hover { background-color: rgba(255,255,255,0.02); }
+        .accordion-icon {
+            transition: transform 0.3s; color: var(--accent); font-size: 1.2rem;
+        }
+        .accordion-content {
+            max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out;
+            padding: 0 20px; color: var(--text-muted); font-size: 0.95rem;
+        }
+        .accordion-item.active .accordion-content { padding: 20px; border-top: 1px solid rgba(255,255,255,0.03); }
+        .accordion-item.active .accordion-icon { transform: rotate(180deg); }
+
+        /* --- Footer & Contacto --- */
+        footer { padding: 80px 0 30px; background-color: #05070b; border-top: 1px solid rgba(255,255,255,0.05); color: var(--text-muted); }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 50px; }
+        .footer-logo img { height: 40px; margin-bottom: 20px; }
+        .footer-col h4 { color: var(--white); margin-bottom: 20px; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px; }
+        .footer-contact li { margin-bottom: 15px; display: flex; align-items: flex-start; gap: 10px; }
+        .icon-loc { color: var(--accent); }
+        .whatsapp-link { color: #25d366; font-weight: bold; font-size: 1.1rem; }
+        .whatsapp-link:hover { color: var(--white); }
+        .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.03); font-size: 0.8rem; }
+
+        /* Responsividad */
+        @media (max-width: 768px) {
+            .section-title { font-size: 2rem; }
+            .slide-content { padding-left: 20px; padding-right: 20px; text-align: center; margin: 0 auto;}
+            .slide-content h2 { font-size: 2.2rem; }
+            .nav-links { display: none; } /* Implementar menú hamburguesa si es necesario */
+            .nosotros-content { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">
+                    <img src="images/logo.png" alt="Web+ Digital Solutions Logo">
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#inicio" class="active">Inicio</a></li>
+                    <li><a href="#planes">Planes</a></li>
+                    <li><a href="#portafolio">Portafolio</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+                <a href="https://wa.me/50762464619" class="btn btn-accent btn-sm">Cotizar Ahora</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="slider-container" id="slider">
+            <div class="slide slide-1">
+                <div class="slide-overlay"></div>
+                <div class="container slide-content">
+                    <h2>Diseño Web de <span class="highlight">Alto Impacto</span></h2>
+                    <p>Creamos tu carta de presentación digital. Sitios modernos, responsivos y enfocados en convertir visitantes en clientes en Panamá.</p>
+                    <a href="#planes" class="btn btn-accent">Ver Planes Web</a>
+                </div>
+            </div>
+            <div class="slide slide-2">
+                <div class="slide-overlay"></div>
+                <div class="container slide-content">
+                    <h2>Domina tu <span class="highlight">Mercado Local</span></h2>
+                    <p>Aparece en Google Maps, Waze y buscadores. Configuramos tu presencia para que los clientes en Panamá te encuentren primero.</p>
+                    <a href="#planes" class="btn btn-accent">Impulsar mi Negocio</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="servicios">
+        <div class="container">
+            <h2 class="section-title">Soluciones Digitales Integrales</h2>
+            <p class="section-subtitle">Lo que hacemos por tu empresa</p>
+            
+            <div class="servicios-grid">
+                <div class="servicio-card">
+                    <div class="servicio-icon">🌐</div>
+                    <h3>Sitios Web</h3>
+                    <p>Desde Landings informativos hasta portales corporativos avanzados con sesiones de usuario.</p>
+                </div>
+                <div class="servicio-card">
+                    <div class="servicio-icon">📍</div>
+                    <h3>Local SEO</h3>
+                    <p>Apertura de negocio en Google, ubicación en Maps, Waze y plataformas de transporte.</p>
+                </div>
+                <div class="servicio-card">
+                    <div class="servicio-icon">⚙️</div>
+                    <h3>Sistemas a Medida</h3>
+                    <p>Desarrollo de CRMs y herramientas digitales para agilizar los procesos internos de tu empresa.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="planes" class="planes">
+        <div class="container">
+            <h2 class="section-title">Nuestros <span class="highlight">Planes en Oferta</span></h2>
+            <p class="section-subtitle">Potencia tu inversión digital</p>
+
+            <div class="planes-grid">
+                
+                <div class="plan-card">
+                    <h3>Web Informativo</h3>
+                    <p class="plan-desc">Presencia básica esencial para iniciar tu camino digital.</p>
+                    <div class="plan-price">
+                        <span class="price-old">$499</span><br>
+                        <span class="price-new">$299 <span>/pago único</span></span>
+                    </div>
+                    <ul class="plan-features">
+                        <li>Sitio Web Informativo (Estructura Básica)</li>
+                        <li>Apertura de Negocio y Ubicación en Google Maps</li>
+                        <li>Búsqueda de Imágenes Standard incluida</li>
+                        <li class="not-included">Posicionamiento/Indexación Avanzada</li>
+                        <li class="not-included">Toma de Fotos Onsite</li>
+                    </ul>
+                    <a href="https://wa.me/50762464619?text=Hola,%20me%20interesa%20el%20Plan%20Informativo" class="btn btn-accent">Solicitar Plan</a>
+                </div>
+
+                <div class="plan-card featured">
+                    <div class="plan-badge">Popular</div>
+                    <h3>Landing Corp. Pro</h3>
+                    <p class="plan-desc">Landing page corporativo más herramientas clave de contacto y ubicación.</p>
+                    <div class="plan-price">
+                        <span class="price-old">$800</span><br>
+                        <span class="price-new">$499 <span>/pago único</span></span>
+                    </div>
+                    <ul class="plan-features">
+                        <li>Sitio Web Corporativo tipo Landing Page Pro</li>
+                        <li>Apertura de Negocio y Ubicación en Google Maps</li>
+                        <li>Configuración en Waze</li>
+                        <li>Integración de WhatsApp en Sitio Web</li>
+                        <li>Configuración de Instagram</li>
+                        <li>Setup de Correo Corporativo (Apertura)</li>
+                        <li>Setup de Dominio y Hosting</li>
+                        <li>Incluye Imágenes y Levantamiento de Texto Digital</li>
+                        <li class="not-included">Artes Gráficos/Diseño de Logo</li>
+                    </ul>
+                    <a href="https://wa.me/50762464619?text=Hola,%20me%20interesa%20el%20Plan%20Landing%20Corporativo" class="btn btn-accent">Solicitar Plan Pro</a>
+                </div>
+
+                <div class="plan-card">
+                    <h3>Solución Total</h3>
+                    <p class="plan-desc">El paquete completo para empresas que buscan crecer y posicionarse.</p>
+                    <div class="plan-price">
+                        <span class="price-old">$900</span><br>
+                        <span class="price-new">$699 <span>/pago único</span></span>
+                    </div>
+                    <ul class="plan-features">
+                        <li>Todo lo incluido en el Plan Landing Corp. Pro</li>
+                        <li>Hasta 3 Sesiones Standard (o similar estructura)</li>
+                        <li>Posicionamiento e Indexación Avanzada en Google</li>
+                        <li>Toma de Fotos Standard con Móvil en Sitio (Panamá)</li>
+                        <li>1 Consultoría (Virtual o Presencial)</li>
+                        <li>Configuración de Facebook + Instagram Cuenta Comercial</li>
+                    </ul>
+                    <a href="https://wa.me/50762464619?text=Hola,%20me%20interesa%20el%20Plan%20Solucion%20Total" class="btn btn-accent">Solicitar Plan Premium</a>
+                </div>
+
+                <div class="price-disclaimer">
+                    <strong>NOTA IMPORTANTE SOBRE COSTOS:</strong> Los precios listados NO incluyen: Costo de Dominio (.com, .pa, etc.), Cuentas de Correo Pagas (ej. Google Workspace), ni cuota de sostenimiento/mantenimiento anual.
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="portafolio" class="portafolio">
+        <div class="container">
+            <h2 class="section-title">Casos de Éxito</h2>
+            <p class="section-subtitle">Proyectos que hablan por nosotros</p>
+
+            <div class="portafolio-grid">
+                <a href="https://figurarostro.life/" target="_blank" class="portfolio-item">
+                    <img src="https://via.placeholder.com/400x250/111827/00f2fe?text=FiguraRostro" alt="Portafolio FiguraRostro">
+                    <div class="portfolio-overlay">
+                        <h4>Figura Rostro</h4>
+                        <p>Clínica Estética | Sitio Informativo</p>
+                    </div>
+                </a>
+                <a href="https://motorplus.vercel.app/" target="_blank" class="portfolio-item">
+                    <img src="https://via.placeholder.com/400x250/111827/00f2fe?text=MotorPlus" alt="Portafolio MotorPlus">
+                    <div class="portfolio-overlay">
+                        <h4>MotorPlus</h4>
+                        <p>Automotriz | Landing Page</p>
+                    </div>
+                </a>
+                <a href="https://decorativo-landing.vercel.app/" target="_blank" class="portfolio-item">
+                    <img src="https://via.placeholder.com/400x250/111827/00f2fe?text=Decorativo" alt="Portafolio Decorativo">
+                    <div class="portfolio-overlay">
+                        <h4>Decorativo</h4>
+                        <p>Diseño Interiores | Landing Page</p>
+                    </div>
+                </a>
+                 <a href="https://giftandmore.vercel.app/" target="_blank" class="portfolio-item">
+                    <img src="https://via.placeholder.com/400x250/111827/00f2fe?text=GiftMore" alt="Portafolio GiftAndMore">
+                    <div class="portfolio-overlay">
+                        <h4>Gift & More</h4>
+                        <p>E-commerce | Tienda Básica</p>
+                    </div>
+                </a>
+                 <a href="https://www.gemco.com.pa/" target="_blank" class="portfolio-item">
+                    <img src="https://via.placeholder.com/400x250/111827/00f2fe?text=GemcoPA" alt="Portafolio Gemco">
+                    <div class="portfolio-overlay">
+                        <h4>GEMCO Panamá</h4>
+                        <p>Industrial | Sitio Corporativo</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="nosotros" class="nosotros">
+        <div class="container noi-content">
+            <div class="nosotros-text Nosotros-content">
+                <h2 class="section-title" style="text-align: left;">Nuestra Trayectoria</h2>
+                <p class="section-subtitle" style="text-align: left;">Expertos digitales a tu servicio</p>
+                <p>Desde 2017 trabajando de la mano con empresas reconocidas en Panamá y algunos proyectos internacionales.</p>
+                <p>Estamos enfocados en brindar soluciones a emprendedores y empresas que requieren llegar a más clientes y mostrar su carta de presentación con sitios web y herramientas digitales que ayuden a agilizar sus procesos.</p>
+                <a href="#contacto" class="btn btn-accent">Contactar un Experto</a>
+            </div>
+            <div class="nosotros-image">
+                <img src="images/nosotros-sistemas.png" alt="Web+ Trayectoria y Sistemas">
+            </div>
+        </div>
+    </section>
+
+    <section id="blog" class="blog">
+        <div class="container">
+            <h2 class="section-title">Actualidad y <span class="highlight">Consejos Digitales</span></h2>
+            <p class="section-subtitle">Mejora tu presencia online en Panamá</p>
+
+            <div class="accordion">
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        ¿Por qué tu negocio en Panamá NECESITA estar en Google Maps?
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Aparecer en Google Maps no es opcional, es vital para el SEO local. La mayoría de las búsquedas de servicios hoy en día incluyen "cerca de mí". Si tu negocio no tiene una ficha optimizada, estás regalando clientes a tu competencia que sí aparece en el mapa. Configuramos tu ubicación y optimizamos tu perfil para máxima visibilidad.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">
+                        El impacto de un Sitio Web Corporativo en la confianza del cliente.
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Tu sitio web es tu oficina 24/7. Un diseño profesional, rápido y seguro genera confianza inmediata. En Web+ nos aseguramos de que tu carta de presentación digital refleje la calidad real de tus servicios, ayudando a cerrar ventas incluso antes del primer contacto.</p>
+                    </div>
+                </div>
+                 <div class="accordion-item">
+                    <div class="accordion-header">
+                        Landing Page vs. Sitio Web Completo: ¿Cuál elegir?
+                        <span class="accordion-icon">▼</span>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Depende de tu objetivo. Si buscas promocionar un servicio específico o lanzar una campaña de publicidad (ej. Google Ads), una Landing Page optimizada para conversión es lo ideal. Si necesitas mostrar todo tu catálogo, historia y tener sesiones de usuario, un sitio web completo es la mejor inversión a largo plazo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <div class="container">
+            <div class="footer-grid">
+                
+                <div class="footer-col footer-logo">
+                    <img src="images/logo.png" alt="Web+ Logo Footer">
+                    <p>Soluciones digitales premium en Panamá. Diseño web, SEO y Sistemas desde 2017.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Navegación</h4>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#planes">Planes</a></li>
+                        <li><a href="#portafolio">Portafolio</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contáctanos</h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <span class="icon-loc">📍</span>
+                            <span>Plaza Royal Park, Local PB15-B,<br>Panamá.</span>
+                        </li>
+                        <li>
+                            <span class="icon-phone">📞</span>
+                            <a href="tel:50762464619">6246-4619</a>
+                        </li>
+                        <li>
+                            <span class="icon-wa">💬</span>
+                            <a href="https://wa.me/50762464619" class="whatsapp-link">WhatsApp Directo</a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                &copy; 2023 Web+ Digital Solutions. Todos los derechos reservados. Desarrollado en Panamá.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Slider Lógica ---
+        const slider = document.getElementById('slider');
+        let currentSlide = 0;
+        const totalSlides = 2; // Número de slides
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+
+        // Cambio automático cada 5 segundos
+        setInterval(nextSlide, 5000);
+
+        // --- Blog Accordion Lógica ---
+        const accordionHeaders = document.querySelectorAll('.accordion-header');
+
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', function() {
+                const item = this.parentNode;
+                const content = this.nextElementSibling;
+                
+                // Cerrar otros items activos (opcional)
+                // document.querySelectorAll('.accordion-item').forEach(otherItem => {
+                //     if (otherItem !== item && otherItem.classList.contains('active')) {
+                //         otherItem.classList.remove('active');
+                //         otherItem.querySelector('.accordion-content').style.maxHeight = 0;
+                //     }
+                // });
+
+                item.classList.toggle('active');
+
+                if (item.classList.contains('active')) {
+                    content.style.maxHeight = content.scrollHeight + "px";
+                } else {
+                    content.style.maxHeight = 0;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
