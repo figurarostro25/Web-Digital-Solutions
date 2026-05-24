@@ -6,7 +6,7 @@
     <title>Web+ Digital Solutions | Diseño Web, SEO y Sistemas en Panamá</title>
     <meta name="description" content="Impulsamos tu negocio en Panamá con sitios web corporativos, posicionamiento en Google Maps, Waze, y sistemas a medida. Desde 2017 brindando soluciones digitales premium.">
     
-    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="icon" type="image/png" href="https://via.placeholder.com/32x32/111827/00f2fe?text=W%2B">
 
     <style>
         /* Paleta de Colores y Variables */
@@ -68,7 +68,7 @@
             border-bottom: 1px solid rgba(255,255,255,0.05);
         }
         nav { display: flex; justify-content: space-between; align-items: center; }
-        .logo img { height: 50px; } /* Usar image_0.png */
+        .logo img { height: 50px; border-radius: 4px; } 
         .nav-links { display: flex; gap: 30px; }
         .nav-links a { font-size: 0.9rem; font-weight: 500; text-transform: uppercase; color: var(--text-main); }
         .nav-links a:hover, .nav-links a.active { color: var(--accent); }
@@ -78,19 +78,19 @@
         .slider-container { display: flex; transition: transform 0.7s ease-in-out; height: 100%; }
         .slide { min-width: 100%; position: relative; display: flex; align-items: center; }
         
-        /* Imágenes de Slider conceptuales integradas como background */
-        .slide-1 { background: url('images/slider-web.png') center/cover no-repeat; } /* Usar image_1.png */
-        .slide-2 { background: url('images/slider-seo.png') center/cover no-repeat; }  /* Usar image_2.png */
+        /* Imágenes de Slider conceptuales integradas como background desde Unsplash */
+        .slide-1 { background: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat; } 
+        .slide-2 { background: url('https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat; } 
         
         .slide-overlay {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(to right, rgba(10, 14, 23, 0.95), rgba(10, 14, 23, 0.3));
+            background: linear-gradient(to right, rgba(10, 14, 23, 0.95), rgba(10, 14, 23, 0.4));
         }
         .slide-content { position: relative; z-index: 10; color: var(--white); max-width: 600px; padding-left: 50px; }
         .slide-content h2 { font-size: 3.5rem; line-height: 1.2; margin-bottom: 20px; }
         .slide-content p { font-size: 1.2rem; color: var(--text-main); margin-bottom: 30px; }
 
-        /* --- Servicios (Generic Grids) --- */
+        /* --- Servicios --- */
         .servicios { padding: 100px 0; background-color: var(--secondary-bg); }
         .servicios-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
         .servicio-card {
@@ -106,7 +106,7 @@
         .servicio-card h3 { color: var(--white); margin-bottom: 15px; font-size: 1.5rem; }
         .servicio-card p { color: var(--text-muted); font-size: 0.95rem; }
 
-        /* --- Planes de Precios (Detallado) --- */
+        /* --- Planes de Precios --- */
         .planes { padding: 100px 0; background-color: var(--primary-bg); }
         .planes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; align-items: start; }
         .plan-card {
@@ -123,11 +123,11 @@
             background: var(--accent); color: var(--primary-bg);
             padding: 5px 15px; border-radius: 20px; font-weight: bold; font-size: 0.8rem; text-transform: uppercase;
         }
-        .plan-card h3 { color: var(--white); font-size: 1.8rem; margin-bottom: 10px; }
+        .plan-card h3 { color: var(--white); font-size: 1.6rem; margin-bottom: 10px; }
         .plan-desc { color: var(--text-muted); margin-bottom: 30px; font-size: 0.9rem; min-height: 50px;}
         .plan-price { margin-bottom: 30px; }
         .price-old { text-decoration: line-through; color: var(--text-muted); font-size: 1.2rem; }
-        .price-new { color: var(--accent); font-size: 3rem; font-weight: bold; }
+        .price-new { color: var(--accent); font-size: 2.8rem; font-weight: bold; line-height: 1; }
         .price-new span { font-size: 1rem; color: var(--text-main); font-weight: normal;}
 
         .plan-features { border-top: 1px solid rgba(255,255,255,0.05); padding-top: 30px; margin-bottom: 40px; }
@@ -193,7 +193,7 @@
         /* --- Footer & Contacto --- */
         footer { padding: 80px 0 30px; background-color: #05070b; border-top: 1px solid rgba(255,255,255,0.05); color: var(--text-muted); }
         .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 50px; }
-        .footer-logo img { height: 40px; margin-bottom: 20px; }
+        .footer-logo img { height: 40px; margin-bottom: 20px; border-radius: 4px; }
         .footer-col h4 { color: var(--white); margin-bottom: 20px; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px; }
         .footer-contact li { margin-bottom: 15px; display: flex; align-items: flex-start; gap: 10px; }
         .icon-loc { color: var(--accent); }
@@ -206,7 +206,7 @@
             .section-title { font-size: 2rem; }
             .slide-content { padding-left: 20px; padding-right: 20px; text-align: center; margin: 0 auto;}
             .slide-content h2 { font-size: 2.2rem; }
-            .nav-links { display: none; } /* Implementar menú hamburguesa si es necesario */
+            .nav-links { display: none; }
             .nosotros-content { flex-direction: column; text-align: center; }
         }
     </style>
@@ -217,7 +217,7 @@
         <div class="container">
             <nav>
                 <a href="#" class="logo">
-                    <img src="images/logo.png" alt="Web+ Digital Solutions Logo">
+                    <img src="https://via.placeholder.com/200x60/111827/00f2fe?text=Web%2B+Digital" alt="Web+ Digital Solutions Logo">
                 </a>
                 <ul class="nav-links">
                     <li><a href="#inicio" class="active">Inicio</a></li>
@@ -280,70 +280,59 @@
 
     <section id="planes" class="planes">
         <div class="container">
-            <h2 class="section-title">Nuestros <span class="highlight">Planes en Oferta</span></h2>
+            <h2 class="section-title">Nuestros <span class="highlight">Planes Especiales</span></h2>
             <p class="section-subtitle">Potencia tu inversión digital</p>
 
             <div class="planes-grid">
                 
                 <div class="plan-card">
-                    <h3>Web Informativo</h3>
-                    <p class="plan-desc">Presencia básica esencial para iniciar tu camino digital.</p>
+                    <h3>Plan Inicial de SEO y Redes</h3>
+                    <p class="plan-desc">Gestión continua para mantener tu presencia online activa y posicionada.</p>
                     <div class="plan-price">
-                        <span class="price-old">$499</span><br>
-                        <span class="price-new">$299 <span>/pago único</span></span>
+                        <span class="price-new"><span style="font-size: 1.2rem; color: var(--text-muted)">Desde</span> $350 <span>/mes</span></span>
                     </div>
                     <ul class="plan-features">
-                        <li>Sitio Web Informativo (Estructura Básica)</li>
-                        <li>Apertura de Negocio y Ubicación en Google Maps</li>
-                        <li>Búsqueda de Imágenes Standard incluida</li>
-                        <li class="not-included">Posicionamiento/Indexación Avanzada</li>
-                        <li class="not-included">Toma de Fotos Onsite</li>
+                        <li>Mantenimiento Web (SEO Continuo)</li>
+                        <li>Cambios y actualizaciones leves</li>
+                        <li>Apertura de negocio y perfil en Google</li>
+                        <li>Configuración de redes sociales (2 cuentas)</li>
+                        <li>4 campañas al mes en redes sociales</li>
                     </ul>
-                    <a href="https://wa.me/50762464619?text=Hola,%20me%20interesa%20el%20Plan%20Informativo" class="btn btn-accent">Solicitar Plan</a>
+                    <a href="https://wa.me/50762464619?text=Hola,%20me%20interesa%20el%20Plan%20Inicial%20de%20SEO%20y%20Redes" class="btn btn-accent">Solicitar Plan</a>
                 </div>
 
                 <div class="plan-card featured">
                     <div class="plan-badge">Popular</div>
-                    <h3>Landing Corp. Pro</h3>
-                    <p class="plan-desc">Landing page corporativo más herramientas clave de contacto y ubicación.</p>
+                    <h3>Plan Sitio Web (3 Secciones)</h3>
+                    <p class="plan-desc">Estructura web corporativa completa con todo lo necesario para destacar.</p>
                     <div class="plan-price">
-                        <span class="price-old">$800</span><br>
-                        <span class="price-new">$499 <span>/pago único</span></span>
-                    </div>
-                    <ul class="plan-features">
-                        <li>Sitio Web Corporativo tipo Landing Page Pro</li>
-                        <li>Apertura de Negocio y Ubicación en Google Maps</li>
-                        <li>Configuración en Waze</li>
-                        <li>Integración de WhatsApp en Sitio Web</li>
-                        <li>Configuración de Instagram</li>
-                        <li>Setup de Correo Corporativo (Apertura)</li>
-                        <li>Setup de Dominio y Hosting</li>
-                        <li>Incluye Imágenes y Levantamiento de Texto Digital</li>
-                        <li class="not-included">Artes Gráficos/Diseño de Logo</li>
-                    </ul>
-                    <a href="https://wa.me/50762464619?text=Hola,%20me%20interesa%20el%20Plan%20Landing%20Corporativo" class="btn btn-accent">Solicitar Plan Pro</a>
-                </div>
-
-                <div class="plan-card">
-                    <h3>Solución Total</h3>
-                    <p class="plan-desc">El paquete completo para empresas que buscan crecer y posicionarse.</p>
-                    <div class="plan-price">
-                        <span class="price-old">$900</span><br>
                         <span class="price-new">$699 <span>/pago único</span></span>
                     </div>
                     <ul class="plan-features">
-                        <li>Todo lo incluido en el Plan Landing Corp. Pro</li>
-                        <li>Hasta 3 Sesiones Standard (o similar estructura)</li>
-                        <li>Posicionamiento e Indexación Avanzada en Google</li>
-                        <li>Toma de Fotos Standard con Móvil en Sitio (Panamá)</li>
-                        <li>1 Consultoría (Virtual o Presencial)</li>
-                        <li>Configuración de Facebook + Instagram Cuenta Comercial</li>
+                        <li>Diseño de Sitio Web con hasta 3 secciones internas</li>
+                        <li>Renovación anual de hosting y dominio INCLUIDA el primer año</li>
+                        <li>Apertura de negocio y ubicación en Google Maps</li>
+                        <li>Configuración y enlace a redes sociales</li>
+                        <li>Integración de botón de WhatsApp</li>
+                        <li>Diseño 100% responsivo para móviles</li>
                     </ul>
-                    <a href="https://wa.me/50762464619?text=Hola,%20me%20interesa%20el%20Plan%20Solucion%20Total" class="btn btn-accent">Solicitar Plan Premium</a>
+                    <a href="https://wa.me/50762464619?text=Hola,%20me%20interesa%20el%20Plan%20Sitio%20Web%20de%203%20Secciones" class="btn btn-accent">Solicitar Plan Pro</a>
                 </div>
 
-                <div class="price-disclaimer">
-                    <strong>NOTA IMPORTANTE SOBRE COSTOS:</strong> Los precios listados NO incluyen: Costo de Dominio (.com, .pa, etc.), Cuentas de Correo Pagas (ej. Google Workspace), ni cuota de sostenimiento/mantenimiento anual.
+                <div class="plan-card">
+                    <h3>Plan E-Commerce / Tienda</h3>
+                    <p class="plan-desc">Lleva tus productos al mundo digital con una tienda en línea automatizada.</p>
+                    <div class="plan-price">
+                        <span class="price-new"><span style="font-size: 1.2rem; color: var(--text-muted)">Desde</span> $899 <span>/pago único</span></span>
+                    </div>
+                    <ul class="plan-features">
+                        <li>Tienda Online completa (Carrito de Compras)</li>
+                        <li>Carga de hasta 20 productos iniciales</li>
+                        <li>Integración de Pasarela de Pagos (Tarjeta / Yappy)</li>
+                        <li>Gestor de inventario y panel autoadministrable</li>
+                        <li>Renovación anual INCLUIDA el primer año</li>
+                    </ul>
+                    <a href="https://wa.me/50762464619?text=Hola,%20me%20interesa%20el%20Plan%20E-Commerce" class="btn btn-accent">Solicitar Tienda</a>
                 </div>
 
             </div>
@@ -397,15 +386,17 @@
 
     <section id="nosotros" class="nosotros">
         <div class="container noi-content">
-            <div class="nosotros-text Nosotros-content">
-                <h2 class="section-title" style="text-align: left;">Nuestra Trayectoria</h2>
-                <p class="section-subtitle" style="text-align: left;">Expertos digitales a tu servicio</p>
-                <p>Desde 2017 trabajando de la mano con empresas reconocidas en Panamá y algunos proyectos internacionales.</p>
-                <p>Estamos enfocados en brindar soluciones a emprendedores y empresas que requieren llegar a más clientes y mostrar su carta de presentación con sitios web y herramientas digitales que ayuden a agilizar sus procesos.</p>
-                <a href="#contacto" class="btn btn-accent">Contactar un Experto</a>
-            </div>
-            <div class="nosotros-image">
-                <img src="images/nosotros-sistemas.png" alt="Web+ Trayectoria y Sistemas">
+            <div class="nosotros-content">
+                <div class="nosotros-text">
+                    <h2 class="section-title" style="text-align: left;">Nuestra Trayectoria</h2>
+                    <p class="section-subtitle" style="text-align: left;">Expertos digitales a tu servicio</p>
+                    <p>Desde 2017 trabajando de la mano con empresas reconocidas en Panamá y algunos proyectos internacionales.</p>
+                    <p>Estamos enfocados en brindar soluciones a emprendedores y empresas que requieren llegar a más clientes y mostrar su carta de presentación con sitios web y herramientas digitales que ayuden a agilizar sus procesos.</p>
+                    <a href="#contacto" class="btn btn-accent">Contactar un Experto</a>
+                </div>
+                <div class="nosotros-image">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Web+ Trayectoria y Sistemas">
+                </div>
             </div>
         </div>
     </section>
@@ -452,7 +443,7 @@
             <div class="footer-grid">
                 
                 <div class="footer-col footer-logo">
-                    <img src="images/logo.png" alt="Web+ Logo Footer">
+                    <img src="https://via.placeholder.com/200x60/111827/00f2fe?text=Web%2B+Digital" alt="Web+ Logo Footer">
                     <p>Soluciones digitales premium en Panamá. Diseño web, SEO y Sistemas desde 2017.</p>
                 </div>
 
@@ -487,7 +478,7 @@
             </div>
 
             <div class="footer-bottom">
-                &copy; 2023 Web+ Digital Solutions. Todos los derechos reservados. Desarrollado en Panamá.
+                &copy; 2026 Web+ Digital Solutions. Todos los derechos reservados. Desarrollado en Panamá.
             </div>
         </div>
     </footer>
@@ -514,14 +505,6 @@
                 const item = this.parentNode;
                 const content = this.nextElementSibling;
                 
-                // Cerrar otros items activos (opcional)
-                // document.querySelectorAll('.accordion-item').forEach(otherItem => {
-                //     if (otherItem !== item && otherItem.classList.contains('active')) {
-                //         otherItem.classList.remove('active');
-                //         otherItem.querySelector('.accordion-content').style.maxHeight = 0;
-                //     }
-                // });
-
                 item.classList.toggle('active');
 
                 if (item.classList.contains('active')) {
