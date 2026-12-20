@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0b1729">
 <title>Rango Media | Diseño Web, Marketing Digital y Sistemas en Panamá</title>
 <meta name="description" content="Rango Media crea sitios web, posicionamiento digital y sistemas a medida para empresas y emprendedores de Panamá. Solicita tu propuesta.">
@@ -104,6 +105,15 @@ footer{background:var(--navy);color:white;padding:31px 0}.footer-row{display:fle
 #canje-details[hidden],#project-optional[hidden]{display:none!important}
 #canje-details .form-explainer,#cupon+.form-explainer{margin:0}
 @media(max-width:650px){.barter-cta{flex-direction:column;align-items:stretch}.barter-cta>.btn{width:100%}}
+
+.plan-mode-hint{margin:0 0 16px;padding:13px 17px;border:1px solid #b9dddd;border-radius:12px;color:var(--ink);background:#e2f5f4;font-size:.95rem}
+.plan-mode-hint[hidden],#barter-optional[hidden],#coupon-optional[hidden]{display:none!important}
+.plan-custom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px 16px;margin-top:17px;padding:0 4px;font-size:.93rem}
+.plan-custom .text-link{margin:0}
+.field-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.field-heading a{font-size:.82rem;color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#planes,#contacto{scroll-margin-top:96px}
+.form-submit:disabled{opacity:.6;cursor:not-allowed}
 </style>
 </head>
 <body>
@@ -146,11 +156,11 @@ footer{background:var(--navy);color:white;padding:31px 0}.footer-row{display:fle
 </section>
 <section id="planes" class="plans">
  <div class="wrap"><div class="section-header"><div><span class="eyebrow">Planes comerciales</span><h2>Elige cómo empezar.</h2></div><p>Desde una presencia digital esencial hasta un sistema a medida para tu negocio.</p></div>
-  <div class="plans-grid">
-   <article class="plan featured"><h3>Paquete estrella</h3><p>Presencia digital para que tus clientes encuentren tu negocio y se comuniquen contigo.</p><div class="plan-price"><div class="price-before">Antes <s>$699</s></div><div class="price-current"><span class="amount">$399</span><span class="suffix">/ pago único</span></div></div><ul><li>Sitio web de presencia profesional</li><li>Perfil comercial y ubicación en Google</li><li>Apertura y enlace de cuentas sociales</li><li>Creación de contenido</li><li>1 semana de campaña dirigida a tu web</li><li>Hosting estándar y dominio estándar por 1 año</li></ul><a href="#contacto" class="btn btn-main" data-service="Paquete estrella">Solicitar paquete estrella <span aria-hidden="true">↗</span></a></article>
-   <article class="plan"><h3>Sitio web profesional</h3><p>Un portal más completo para presentar tus servicios y captar clientes.</p><div class="plan-price"><div class="price-before">Antes <s>$1,299</s></div><div class="price-current"><span class="amount">$649.50</span><span class="suffix">/ pago único</span></div></div><ul><li>Sitio web con múltiples secciones</li><li>Inicio de sesión y registro de clientes con Google</li><li>SEO inicial de 1 servicio principal</li><li>Perfil comercial y ubicación en Google</li><li>Apertura y enlace de cuentas sociales</li><li>Creación de contenido y 1 semana de campaña hacia tu web</li><li>Hosting estándar y dominio estándar por 1 año</li></ul><a href="#contacto" class="btn btn-outline" data-service="Sitio web profesional">Solicitar sitio profesional <span aria-hidden="true">↗</span></a></article>
-   <article class="plan"><h3>Web + sistema a medida</h3><p>Una solución web que también te ayuda a gestionar tus clientes y operaciones.</p><div class="plan-price"><div class="price-before price-starting">Desde</div><div class="price-current"><span class="amount">$1,299</span><span class="suffix">/ según el alcance</span></div></div><ul><li>Sitio web con múltiples secciones</li><li>Inicio de sesión y registro de clientes con Google</li><li>SEO inicial de 1 servicio principal</li><li>Sistema de citas o sistema personalizado</li><li>Perfil comercial y ubicación en Google</li><li>Apertura y enlace de cuentas sociales</li><li>Creación de contenido y 1 semana de campaña hacia tu web</li><li>Hosting estándar y dominio estándar por 1 año</li></ul><a href="#contacto" class="btn btn-outline" data-service="Web + sistema a medida">Solicitar sistema a medida <span aria-hidden="true">↗</span></a></article>
-  </div><div class="barter-cta"><span>¿Prefieres pagar con productos o servicios de tu negocio?</span><a href="#contacto" class="btn btn-outline" data-request-mode="canje">Solicitar en canje <span aria-hidden="true">↗</span></a></div><p class="plan-note">Importes en USD. El presupuesto de pauta publicitaria, las funciones adicionales y los costos de servicios externos se detallan en la cotización. La creación y verificación de perfiles comerciales está sujeta a los requisitos de cada plataforma.</p>
+  <p id="plan-mode-hint" class="plan-mode-hint" role="status" hidden></p><div class="plans-grid">
+   <article class="plan featured"><h3>Plan 1 · Paquete estrella</h3><p>Presencia digital para que tus clientes encuentren tu negocio y se comuniquen contigo.</p><div class="plan-price"><div class="price-before">Antes <s>$699</s></div><div class="price-current"><span class="amount">$399</span><span class="suffix">/ pago único</span></div></div><ul><li>Sitio web de presencia profesional</li><li>Perfil comercial y ubicación en Google</li><li>Apertura y enlace de cuentas sociales</li><li>Creación de contenido</li><li>1 semana de campaña dirigida a tu web</li><li>Hosting estándar y dominio estándar por 1 año</li></ul><a href="#contacto" class="btn btn-main" data-service="Paquete estrella">Solicitar plan 1 <span aria-hidden="true">↗</span></a></article>
+   <article class="plan"><h3>Plan 2 · Sitio web profesional</h3><p>Un portal más completo para presentar tus servicios y captar clientes.</p><div class="plan-price"><div class="price-before">Antes <s>$1,299</s></div><div class="price-current"><span class="amount">$649.50</span><span class="suffix">/ pago único</span></div></div><ul><li>Sitio web con múltiples secciones</li><li>Inicio de sesión y registro de clientes con Google</li><li>SEO inicial de 1 servicio principal</li><li>Perfil comercial y ubicación en Google</li><li>Apertura y enlace de cuentas sociales</li><li>Creación de contenido y 1 semana de campaña hacia tu web</li><li>Hosting estándar y dominio estándar por 1 año</li></ul><a href="#contacto" class="btn btn-outline" data-service="Sitio web profesional">Solicitar plan 2 <span aria-hidden="true">↗</span></a></article>
+   <article class="plan"><h3>Plan 3 · Web + sistema a medida</h3><p>Una solución web que también te ayuda a gestionar tus clientes y operaciones.</p><div class="plan-price"><div class="price-before price-starting">Desde</div><div class="price-current"><span class="amount">$1,299</span><span class="suffix">/ según el alcance</span></div></div><ul><li>Sitio web con múltiples secciones</li><li>Inicio de sesión y registro de clientes con Google</li><li>SEO inicial de 1 servicio principal</li><li>Sistema de citas o sistema personalizado</li><li>Perfil comercial y ubicación en Google</li><li>Apertura y enlace de cuentas sociales</li><li>Creación de contenido y 1 semana de campaña hacia tu web</li><li>Hosting estándar y dominio estándar por 1 año</li></ul><a href="#contacto" class="btn btn-outline" data-service="Web + sistema a medida">Solicitar plan 3 <span aria-hidden="true">↗</span></a></article>
+  </div><div class="plan-custom"><span>¿Necesitas una solución diferente?</span><a href="#contacto" class="text-link" data-service="Servicio personalizado">Solicitar servicio personalizado <span aria-hidden="true">↗</span></a></div><div class="barter-cta"><span>¿Prefieres pagar con productos o servicios de tu negocio?</span><a href="#planes" class="btn btn-outline" data-request-mode="canje">Solicitar en canje <span aria-hidden="true">↗</span></a></div><p class="plan-note">Importes en USD. El presupuesto de pauta publicitaria, las funciones adicionales y los costos de servicios externos se detallan en la cotización. La creación y verificación de perfiles comerciales está sujeta a los requisitos de cada plataforma.</p>
  </div>
 </section>
 <section id="portafolio">
@@ -183,19 +193,17 @@ footer{background:var(--navy);color:white;padding:31px 0}.footer-row{display:fle
  <div class="contact-copy"><span class="eyebrow">Contacto</span><h2>Empecemos con tu idea.</h2><p>Cuéntanos qué necesitas. Revisaremos tu solicitud y nos pondremos en contacto contigo para conversar sobre tu proyecto.</p>
   <div class="address"><span class="pin" aria-hidden="true">◎</span><div><strong>Nuestras oficinas</strong><address>Sortis Business Tower<br>Piso 20, oficina 20-A<br>Ciudad de Panamá, Panamá</address></div></div>
  </div>
- <!-- FormSubmit: después de publicar, realiza una prueba y confirma la activación recibida en cevenpro@gmail.com. Sin activación no se entregan normalmente las solicitudes. -->
- <form id="solicitud" action="https://formsubmit.co/cevenpro@gmail.com" method="POST" aria-label="Formulario de solicitud de servicios">
-  <input type="hidden" name="_subject" value="Nueva solicitud de proyecto | Rango Media"><input type="hidden" name="_template" value="table">
+ <form id="solicitud" action="https://wa.me/50760876684" method="POST" aria-label="Formulario de solicitud de servicios">
   <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
   <div class="field"><label for="modalidad">Modalidad de solicitud</label><select id="modalidad" name="Modalidad" required><option value="cotizacion">Cotización normal</option><option value="canje">Solicitar en canje</option><option value="oferta">Solicitar una oferta con cupón</option></select></div>
-  <div class="field"><label for="servicio">Servicio deseado</label><select id="servicio" name="Servicio" required><option value="" disabled selected>Selecciona el servicio</option><option>Paquete estrella</option><option>Sitio web profesional</option><option>Web + sistema a medida</option><option>Diseño web / landing page</option><option>Rediseño de sitio web</option><option>SEO y redes sociales</option><option>E-commerce / tienda online</option><option>Sistema personalizado</option><option>Sistemas de reservas</option><option>CRM y automatización</option><option>Otro / necesito asesoría</option></select></div>
-  <div class="form-row"><div class="field"><label for="nombre">Nombre</label><input id="nombre" name="Nombre" type="text" autocomplete="name" placeholder="Tu nombre" required minlength="2" maxlength="120"></div><div class="field"><label for="telefono">Teléfono</label><input id="telefono" name="Teléfono" type="tel" autocomplete="tel" inputmode="tel" placeholder="+507..." required minlength="7" maxlength="35"></div></div>
-  <div class="field"><label for="correo">Correo electrónico</label><input id="correo" name="email" type="email" autocomplete="email" placeholder="nombre@correo.com" maxlength="254" required></div>
-  <div class="field"><label for="observaciones" id="project-description-label">Cuéntanos qué necesitas construir <span id="project-optional">(opcional)</span></label><textarea id="observaciones" name="Proyecto deseado / observaciones" placeholder="¿Qué sitio web o sistema necesita tu negocio?" maxlength="3000"></textarea></div>
-  <div class="field" id="canje-details" hidden><label for="propuesta-canje">¿Qué productos o servicios ofrecerías en canje?</label><textarea id="propuesta-canje" name="Propuesta de canje" placeholder="Describe lo que ofreces, cantidad y valor aproximado." maxlength="2000" disabled></textarea><p class="form-explainer">Revisaremos tu propuesta para definir el alcance y las condiciones del intercambio.</p></div>
-  <div class="field"><label for="cupon">Código de cupón <span>(si tienes uno)</span></label><input id="cupon" name="Cupón" type="text" autocomplete="off" spellcheck="false" maxlength="120" placeholder="Escribe tu código"><p class="form-explainer">Las promociones y los cupones están sujetos a revisión de vigencia, disponibilidad y condiciones.</p></div>
-  <p class="form-explainer">Usaremos tus datos para responder a tu solicitud. El envío se procesa mediante <a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer">FormSubmit</a> y puede solicitar una verificación antispam.</p>
-  <button type="submit" class="btn btn-dark form-submit">Enviar solicitud <span aria-hidden="true">↗</span></button>
+  <div class="field"><div class="field-heading"><label for="servicio">Paquete o servicio deseado</label><a href="#planes" id="compare-plans">Ver paquetes</a></div><select id="servicio" name="Servicio" required><option value="" disabled selected>Selecciona un paquete o servicio</option><option value="Paquete estrella">Plan 1 · Paquete estrella ($399)</option><option value="Sitio web profesional">Plan 2 · Sitio web profesional ($649.50)</option><option value="Web + sistema a medida">Plan 3 · Web + sistema a medida (desde $1,299)</option><option value="Servicio personalizado">Servicio personalizado</option></select></div>
+  <div class="field"><label for="nombre">Nombre</label><input id="nombre" name="Nombre" type="text" autocomplete="name" placeholder="Tu nombre" required minlength="2" maxlength="120"></div>
+  <div class="field"><label for="correo">Correo electrónico <span>(opcional)</span></label><input id="correo" name="email" type="email" autocomplete="email" placeholder="nombre@correo.com" maxlength="254"></div>
+  <div class="field"><label for="observaciones" id="project-description-label">Cuéntanos qué necesitas construir <span id="project-optional">(opcional)</span></label><textarea id="observaciones" name="Proyecto deseado / observaciones" placeholder="¿Qué sitio web o sistema necesita tu negocio?" maxlength="1500"></textarea></div>
+  <div class="field" id="canje-details" hidden><label for="propuesta-canje">¿Qué productos o servicios ofrecerías en canje? <span id="barter-optional" hidden>(si corresponde)</span></label><textarea id="propuesta-canje" name="Propuesta de canje" placeholder="Describe lo que ofreces, cantidad y valor aproximado." maxlength="1200" disabled></textarea><p class="form-explainer">Revisaremos tu propuesta para definir el alcance y las condiciones del intercambio.</p></div>
+  <div class="field"><label for="cupon">Código de cupón <span id="coupon-optional">(si tienes uno)</span></label><input id="cupon" name="Cupón" type="text" autocomplete="off" spellcheck="false" maxlength="120" placeholder="Escribe tu código"><p class="form-explainer">Las promociones y los cupones están sujetos a revisión de vigencia, disponibilidad y condiciones.</p></div>
+  <p class="form-explainer">Abriremos WhatsApp con tu solicitud preparada. Envía el mensaje desde tu propia cuenta para que podamos responderte allí. No necesitas escribir tu número de teléfono.</p>
+  <button type="submit" class="btn btn-dark form-submit" disabled>Continuar por WhatsApp <span aria-hidden="true">↗</span></button><noscript><p class="form-explainer">Activa JavaScript para preparar tu solicitud.</p></noscript>
   <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
  </form>
 </div></section>
@@ -208,46 +216,73 @@ function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expand
 menu.addEventListener('click',()=>{if(nav.classList.contains('open'))closeMenu();else{nav.classList.add('open');menu.setAttribute('aria-expanded','true');menu.setAttribute('aria-label','Cerrar menú');menu.textContent='×'}});
 nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!menu.contains(e.target))closeMenu()});
 const service=document.getElementById('servicio'),status=document.getElementById('form-status');
-document.querySelectorAll('[data-service]').forEach(a=>a.addEventListener('click',()=>{service.value=a.dataset.service;status.textContent='Servicio seleccionado: '+service.value+'.';}));
-const form=document.getElementById('solicitud'),name=document.getElementById('nombre'),phone=document.getElementById('telefono');
- const mode=document.getElementById('modalidad'),barterField=document.getElementById('canje-details'),barterProposal=document.getElementById('propuesta-canje'),project=document.getElementById('observaciones'),optional=document.getElementById('project-optional'),coupon=document.getElementById('cupon');
- function refreshMode(){
-   const barter=mode.value==='canje', promotional=mode.value==='oferta';
-   barterField.hidden=!barter;barterProposal.disabled=!barter;barterProposal.required=barter;
-   project.required=barter||promotional;optional.hidden=project.required;
-   if(!barter)barterProposal.setCustomValidity('');
-   if(!project.required)project.setCustomValidity('');
- }
- function checkProposal(){
-   project.setCustomValidity(project.required&&!project.value.trim()?'Cuéntanos qué necesitas construir.':'');
-   barterProposal.setCustomValidity(barterProposal.required&&!barterProposal.value.trim()?'Describe qué productos o servicios ofrecerías en canje.':'');
- }
- mode.addEventListener('change',refreshMode);
- project.addEventListener('input',checkProposal);barterProposal.addEventListener('input',checkProposal);
- document.querySelectorAll('[data-request-mode]').forEach(link=>link.addEventListener('click',()=>{
-   mode.value='canje';if(!service.value)service.value='Paquete estrella';refreshMode();
- }));
- const params=new URLSearchParams(window.location.search);
- const requestedMode=params.get('modalidad');
- if(requestedMode==='canje'||requestedMode==='oferta'){
-   mode.value=requestedMode;service.value='Paquete estrella';
- }
- const suppliedCoupon=params.get('cupon');
- if(suppliedCoupon&&/^[A-Za-z0-9._-]{1,120}$/.test(suppliedCoupon)){
-   coupon.value=suppliedCoupon;
-   if(!requestedMode){mode.value='oferta';service.value='Paquete estrella';}
- }
- refreshMode();
- function validName(){name.setCustomValidity(name.value.trim().length<2?'Escribe tu nombre completo o el nombre con el que deseas que te contactemos.':'')}
- function validPhone(){const digits=phone.value.replace(/\D/g,'');phone.setCustomValidity(!/^[+\d\s().-]+$/.test(phone.value)||digits.length<7||digits.length>15?'Introduce un teléfono válido de 7 a 15 dígitos.':'')}
- name.addEventListener('input',validName);phone.addEventListener('input',validPhone);
- form.addEventListener('submit',event=>{
-   validName();validPhone();checkProposal();
-   if(!form.checkValidity()){event.preventDefault();form.reportValidity();return}
-   if(form.elements._honey.value){event.preventDefault();status.textContent='No se pudo enviar la solicitud.';return}
-   name.value=name.value.trim();
-   status.textContent='Abriendo la verificación de envío. Completa los pasos de FormSubmit.';
- });
+const form=document.getElementById('solicitud'),name=document.getElementById('nombre'),email=document.getElementById('correo'),mode=document.getElementById('modalidad'),barterField=document.getElementById('canje-details'),barterProposal=document.getElementById('propuesta-canje'),barterOptional=document.getElementById('barter-optional'),project=document.getElementById('observaciones'),optional=document.getElementById('project-optional'),coupon=document.getElementById('cupon'),couponOptional=document.getElementById('coupon-optional'),planHint=document.getElementById('plan-mode-hint'),submit=form.querySelector('button[type=submit]');
+const packageTitles={
+  'Paquete estrella':'Plan 1 · Paquete estrella ($399)',
+  'Sitio web profesional':'Plan 2 · Sitio web profesional ($649.50)',
+  'Web + sistema a medida':'Plan 3 · Web + sistema a medida (desde $1,299)',
+  'Servicio personalizado':'Servicio personalizado'
+};
+function showPlans(){
+  if(location.hash!=='#planes')history.replaceState(null,'','#planes');
+  document.getElementById('planes').scrollIntoView({block:'start'});
+}
+function refreshMode(){
+  const barter=mode.value==='canje',promotional=mode.value==='oferta',special=barter||promotional;
+  barterField.hidden=!special;barterProposal.disabled=!special;barterProposal.required=barter;barterOptional.hidden=barter;
+  project.required=special||service.value==='Servicio personalizado';optional.hidden=project.required;
+  coupon.required=promotional;couponOptional.hidden=promotional;
+  planHint.hidden=!special;
+  planHint.textContent=barter?'Elige el paquete que quieres solicitar en canje. Revisaremos tu propuesta y el valor del intercambio.':(promotional?'Elige el paquete que te interesa. La promoción de lanzamiento corresponde al Plan 1; otros planes se cotizan según las condiciones del cupón.':'');
+  checkProposal();
+}
+function checkProposal(){
+  project.setCustomValidity(project.required&&!project.value.trim()?'Cuéntanos qué necesitas construir.':'');
+  barterProposal.setCustomValidity(barterProposal.required&&!barterProposal.value.trim()?'Describe qué productos o servicios ofrecerías en canje.':'');
+  const code=coupon.value.trim();
+  coupon.setCustomValidity(coupon.required&&!code?'Escribe tu código de cupón.':(code&&!/^[A-Za-z0-9._-]{1,120}$/.test(code)?'Introduce un cupón válido en su formato (letras, números, puntos o guiones).':''));
+}
+function chooseService(value){
+  if(Object.hasOwn(packageTitles,value)){service.value=value}
+  else{service.value='Servicio personalizado';if(!project.value.trim())project.value='Me interesa: '+value+'. '}
+  status.textContent='Seleccionaste: '+packageTitles[service.value]+'.';
+  refreshMode();
+}
+document.querySelectorAll('[data-service]').forEach(a=>a.addEventListener('click',()=>chooseService(a.dataset.service)));
+document.querySelectorAll('[data-request-mode]').forEach(link=>link.addEventListener('click',event=>{
+  event.preventDefault();mode.value='canje';service.value='';status.textContent='';refreshMode();showPlans();
+}));
+mode.addEventListener('change',()=>{
+  if(mode.value==='canje'||mode.value==='oferta'){service.value='';status.textContent='';refreshMode();showPlans();}
+  else refreshMode();
+});
+service.addEventListener('change',()=>{status.textContent='';refreshMode()});
+project.addEventListener('input',checkProposal);barterProposal.addEventListener('input',checkProposal);coupon.addEventListener('input',checkProposal);
+const params=new URLSearchParams(location.search);
+const requestedMode=params.get('modalidad'),suppliedCoupon=params.get('cupon');
+if(requestedMode==='canje'||requestedMode==='oferta')mode.value=requestedMode;
+if(suppliedCoupon&&/^[A-Za-z0-9._-]{1,120}$/.test(suppliedCoupon)){
+  coupon.value=suppliedCoupon;if(mode.value==='cotizacion')mode.value='oferta';
+}
+refreshMode();
+if(mode.value!=='cotizacion')requestAnimationFrame(showPlans);
+function validName(){name.setCustomValidity(name.value.trim().length<2?'Escribe tu nombre o el nombre del negocio.':'')}
+name.addEventListener('input',validName);
+form.addEventListener('submit',event=>{
+  event.preventDefault();validName();checkProposal();
+  if(!form.checkValidity()){form.reportValidity();return}
+  if(form.elements._honey.value){status.textContent='No se pudo preparar la solicitud.';return}
+  name.value=name.value.trim();
+  const lines=['Hola Rango Media, quisiera solicitar una propuesta.','', 'Modalidad: '+mode.selectedOptions[0].textContent,'Paquete: '+packageTitles[service.value],'Nombre: '+name.value];
+  if(email.value.trim())lines.push('Correo: '+email.value.trim());
+  if(project.value.trim())lines.push('Proyecto: '+project.value.trim());
+  if(!barterProposal.disabled&&barterProposal.value.trim())lines.push('Propuesta de canje: '+barterProposal.value.trim());
+  if(coupon.value.trim())lines.push('Cupón: '+coupon.value.trim());
+  status.textContent='La solicitud está preparada. Presiona Enviar en WhatsApp para completar el proceso.';
+  const destination='https://wa.me/50760876684?text='+encodeURIComponent(lines.join('\n'));
+  location.assign(destination);
+});
+submit.disabled=false;
 document.getElementById('year').textContent=new Date().getFullYear();
 })();
 </script>
