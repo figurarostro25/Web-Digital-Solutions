@@ -8,7 +8,7 @@ const browser=await chromium.launch({headless:true});
 await fs.mkdir('review',{recursive:true});
 try {
 
-  const projects=[{"key":"tramitamas","name":"TramitaMás","desc":"Servicios financieros y legales · Portal de trámites","url":"https://tramitamas.vercel.app/","domain":"tramitamas.vercel.app","matcher":"tramita|préstamo|trámite"},{"key":"esteticaslim","name":"Estética Slim","desc":"Estética integral · Sitio de servicios y reservas","url":"https://www.esteticaslim.co/","domain":"esteticaslim.co","matcher":"estética|slim"},{"key":"cevenpro","name":"Cevenpro","desc":"Bienes raíces · Catálogo y búsqueda de propiedades","url":"https://cevenpro.com/","domain":"cevenpro.com","matcher":"cevenpro|propiedades|inmobiliaria"},{"key":"isspanama","name":"ISS Panamá","desc":"Sector marítimo · Sitio web corporativo","url":"https://gymsport.vercel.app/","domain":"gymsport.vercel.app","matcher":"iss|interoceanic|combustible|bunkering"},{"key":"figurarostro","name":"Figura Rostro","url":"https://figurarostro.life/","domain":"figurarostro.life","matcher":"figura|rostro|estética|bienestar"}];
+  const projects=[{"key":"figurarostro","name":"Figura Rostro","url":"https://figura-rostro-site.vercel.app/","domain":"figura-rostro-site.vercel.app","matcher":"figura|rostro|estética"},{"key":"genimsa","name":"GENIMSA Panamá","url":"https://www.genimsa.com/","domain":"genimsa.com","matcher":"genimsa|motores|industrial"}];
   const captures=await Promise.all(projects.map(async p=>{
     const page=await browser.newPage({viewport:{width:1348,height:926},deviceScaleFactor:1});
     try {
@@ -62,8 +62,8 @@ try {
       assert.equal(await page.locator('h1').count(),1);
       assert.equal(await page.locator('form').count(),1);
       assert.equal(await page.locator('.plan').count(),3);
-      assert.equal(await page.locator('.project').count(),10);
-      assert.equal(await page.locator('.project').evaluateAll(cards=>new Set(cards.map(c=>c.href)).size),10);
+      assert.equal(await page.locator('.project').count(),11);
+      assert.equal(await page.locator('.project').evaluateAll(cards=>new Set(cards.map(c=>c.href)).size),11);
       assert.equal(await page.locator('.service').count(),6);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Horizontal overflow at '+width);
       const hidden=await page.evaluate(()=>[...document.querySelectorAll('.project h3')].some(el=>{let r=el.getBoundingClientRect();return r.width<=0||r.height<=0||getComputedStyle(el).visibility==='hidden'}));
