@@ -1,0 +1,36 @@
+name: Capturas y comprobación del portafolio
+on:
+  push:
+    branches: [rango-portafolio-ampliado]
+permissions:
+  contents: write
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Preparar navegador
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Capturas reales y comprobaciones
+        run: node .github/portfolio-review.mjs
+      - name: Guardar capturas verificadas en la rama de prueba
+        run: |
+          git add index.html assets/
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Add verified portfolio homepage screenshots"
+            git push origin HEAD:refs/heads/rango-portafolio-ampliado
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rango-portfolio-review
+          path: review/
+          retention-days: 3
