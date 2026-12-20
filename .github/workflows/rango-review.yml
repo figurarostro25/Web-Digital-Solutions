@@ -1,0 +1,40 @@
+name: Revisar landing Rango Media
+on:
+  push:
+    branches: [rango-media-preview]
+permissions:
+  contents: write
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Preparar navegador
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Capturar portada real y probar diseño
+        run: node .github/rango-review.mjs
+      - name: Guardar captura real si se obtuvo
+        run: |
+          if git ls-files --error-unmatch assets/figurarostro.jpg >/dev/null 2>&1; then
+            echo "Captura ya registrada."
+          elif test -f assets/figurarostro.jpg; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets/figurarostro.jpg index.html
+            git commit -m "Add verified Figura Rostro homepage screenshot"
+            git push origin HEAD:refs/heads/rango-media-preview
+          else
+            echo "Sin captura verificable; se mantiene la tarjeta sin imagen."
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rango-review-screenshots
+          path: review/
+          retention-days: 3

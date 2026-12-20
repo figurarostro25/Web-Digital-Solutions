@@ -1,519 +1,197 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Web+ Digital Solutions | Diseño Web, SEO y Sistemas en Panamá</title>
-    <meta name="description" content="Impulsamos tu negocio en Panamá con sitios web corporativos, posicionamiento en Google Maps, Waze, y sistemas a medida. Desde 2017 brindando soluciones digitales premium.">
-    
-    <link rel="icon" type="image/png" href="https://via.placeholder.com/32x32/111827/00f2fe?text=W%2B">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1729">
+<title>Rango Media | Diseño Web, Marketing Digital y Sistemas en Panamá</title>
+<meta name="description" content="Rango Media crea sitios web, posicionamiento digital y sistemas a medida para empresas y emprendedores de Panamá. Solicita tu propuesta.">
+<meta property="og:title" content="Rango Media | Internet es una oportunidad de venta">
+<meta property="og:description" content="Diseño web, presencia digital y soluciones tecnológicas en Panamá.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://web-digital-solutions.vercel.app/">
+<meta property="og:image" content="https://web-digital-solutions.vercel.app/assets/hero.jpg">
+<meta property="og:locale" content="es_PA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://web-digital-solutions.vercel.app/">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<style>
+:root{--navy:#0b1729;--navy-2:#13263e;--cyan:#19e1e2;--teal:#007b83;--ink:#152336;--muted:#596778;--line:#e0e7ec;--white:#fff;--light:#f3f7f9;--radius:19px;--shadow:0 16px 50px rgba(16,34,54,.09);--max:1200px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:#fff;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}img{display:block;width:100%;height:auto}
+h1,h2,h3,h4,p{margin:0}h1,h2,h3{line-height:1.12;letter-spacing:-.035em}h1,h2{font-weight:750}
+h2{font-size:clamp(2rem,3.6vw,3.25rem)}h3{font-size:1.3rem}p{color:var(--muted)}:focus-visible{outline:3px solid #00a1a9;outline-offset:4px}
+.wrap{width:min(var(--max),calc(100% - 64px));margin-inline:auto}
+.skip{position:absolute;left:10px;top:-100px;z-index:99;background:white;padding:12px}.skip:focus{top:10px}
+section{padding:88px 0}.section-header{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:32px}.section-header h2{max-width:760px}.section-header>p{max-width:400px}.eyebrow{font-weight:750;color:var(--teal);font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;display:block;margin-bottom:13px}
+.brand{display:inline-flex;align-items:center;gap:11px;flex:none;line-height:1;letter-spacing:-.065em;font-size:1.8rem;font-weight:800}.brand-text{white-space:nowrap}.brand-text span{color:var(--teal);font-weight:650}
+.mark{position:relative;width:41px;height:41px;display:inline-block;background:var(--navy);border-radius:11px;overflow:hidden;flex:none}
+.mark i{position:absolute;bottom:10px;display:block;width:6px;border-radius:2px;transform:skew(-15deg);background:var(--cyan)}
+.mark i:nth-child(1){left:10px;height:10px}.mark i:nth-child(2){left:18px;height:18px}.mark i:nth-child(3){left:26px;height:25px;background:#fff}
+header{background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;backdrop-filter:blur(14px)}
+.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.nav-links{display:flex;align-items:center;gap:25px;font-size:.93rem;font-weight:600;color:#445164}.nav-links a:hover{color:var(--teal)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border:1px solid transparent;border-radius:10px;font-weight:750;line-height:1.2;text-align:center;transition:background .2s,transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(0)}.btn-main{background:var(--cyan);color:var(--navy);box-shadow:0 7px 24px #00d6db18}.btn-main:hover{background:#74f2f1}.btn-dark{background:var(--navy);color:#fff}.btn-dark:hover{background:#233a54}.btn-outline{border-color:#cad5dd;color:var(--ink);background:transparent}.btn-outline:hover{background:#eaf2f5}.btn-light{border-color:#ffffff4d;background:#ffffff06;color:#fff}.btn-light:hover{background:#ffffff12}
+.menu-toggle{display:none;color:var(--ink);border:1px solid var(--line);background:white;border-radius:9px;padding:8px 12px;min-height:44px;min-width:44px;font-size:1.35rem}
+.hero{background:radial-gradient(ellipse at 97% 20%,#1a5266 0%,#13263e 37%,#0b1729 70%);color:white;padding:64px 0 50px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1fr .92fr;gap:54px;align-items:center}
+.hero .eyebrow{color:#72e9e7}.hero h1{font-size:clamp(2.7rem,5vw,4.65rem);line-height:1.02;letter-spacing:-.065em;margin:0 0 22px;max-width:700px}.hero h1 em{color:#56eeeb;font-style:normal}
+.hero .lead{color:#c0cfdd;font-size:1.12rem;max-width:580px;line-height:1.75}.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:29px}
+.hero-media{position:relative;min-width:0;padding:13px 0 24px}
+.hero-media img{height:clamp(320px,33vw,443px);object-fit:cover;object-position:center;border-radius:21px;box-shadow:0 30px 65px #030b1c60}
+.hero-media:before{content:"";position:absolute;border:1px solid #ffffff2d;inset:0 -13px 11px 13px;border-radius:25px;pointer-events:none}
+.hero-note{position:absolute;bottom:0;left:-20px;display:flex;align-items:center;gap:13px;background:white;padding:13px 18px;border-radius:13px;box-shadow:0 15px 45px #06112150;color:var(--navy);font-weight:750;font-size:.95rem}
+.hero-note .dot{width:10px;height:10px;border-radius:50%;background:#00a4a8;box-shadow:0 0 0 5px #00a4a81b}
+.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:47px;border-top:1px solid #ffffff25;gap:24px;padding-top:25px}.path div{display:flex;align-items:flex-start;gap:12px}.path b{display:block;color:white;font-size:1rem;letter-spacing:-.01em}.path small{display:block;color:#b0c2d0;font-size:.85rem;line-height:1.45}.path-icon{font-size:1.32rem;line-height:1.6;color:var(--cyan);font-weight:600}
+.services-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.service{background:#fff;border:1px solid var(--line);padding:27px;border-radius:var(--radius);box-shadow:0 8px 28px #13263e05}.service h3{margin-bottom:12px}.service-icon{display:grid;place-items:center;width:54px;height:54px;border-radius:14px;background:#e0f6f5;color:#006b73;font-size:1.6rem;line-height:1;margin-bottom:23px;font-weight:600}.service p{font-size:.97rem}.text-link{display:inline-flex;align-items:center;gap:9px;color:var(--teal);font-size:.9rem;font-weight:750;margin-top:19px}.text-link:hover{text-decoration:underline}
+.plans{background:var(--light)}.plans-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px;align-items:stretch}
+.plan{display:flex;flex-direction:column;min-width:0;background:white;border:1px solid #dce5ea;padding:29px 25px 24px;border-radius:var(--radius);box-shadow:0 8px 21px #21374906}.plan.featured{background:var(--navy);border-color:var(--navy);color:white;box-shadow:0 16px 35px #0b172930}.plan h3{font-size:1.45rem;line-height:1.18;min-height:55px}.plan p{font-size:.95rem;line-height:1.5;min-height:65px;margin:8px 0 18px}.plan.featured p{color:#b9cadb}
+.plan-price{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:6px;color:var(--navy);font-weight:750;line-height:1.15;margin-bottom:24px;min-height:49px}.plan-price .amount{font-size:2.65rem;letter-spacing:-.07em}.plan-price .prefix,.plan-price .suffix{font-size:.85rem;font-weight:550;color:var(--muted)}.featured .plan-price .amount{color:var(--cyan)}.featured .plan-price .prefix,.featured .plan-price .suffix{color:#b9cadb}
+.plan ul{list-style:none;margin:0 0 25px;padding:18px 0 0;border-top:1px solid var(--line);flex:1}.plan li{position:relative;font-size:.91rem;line-height:1.45;padding-left:22px;margin-bottom:13px}.plan li::before{content:"✓";font-weight:800;color:var(--teal);position:absolute;left:0;top:0}.featured li::before{color:var(--cyan)}.featured ul{border-color:#ffffff26}.plan .btn{width:100%}.plan-note{margin-top:19px;font-size:.88rem;color:var(--muted)}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.project{border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden;box-shadow:0 8px 22px #0b172909;transition:transform .2s,box-shadow .2s;display:flex;flex-direction:column;min-width:0}.project:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.window{background:#eef3f6;display:flex;align-items:center;gap:5px;min-height:28px;padding:0 13px}.window i{width:6px;height:6px;background:#b9c7ce;border-radius:50%}.window .domain{font-size:.65rem;color:#607181;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-left:5px}
+.project .cover{width:100%;aspect-ratio:1.52;object-fit:cover;object-position:top;display:block;background:#e7edf1;border-bottom:1px solid var(--line)}
+.project .placeholder{display:grid;place-content:center;text-align:center;background:radial-gradient(circle at 75% 25%,#b8a89f,#51413d);color:white;padding:22px}.placeholder strong{font-size:clamp(1.65rem,2.3vw,2.25rem);letter-spacing:.04em;font-family:Georgia,serif}.placeholder small{font-size:.76rem;opacity:.9;margin-top:8px}.project-info{padding:17px 19px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex:1}.project-info h3{font-size:1.15rem;letter-spacing:-.035em;margin-bottom:5px}.project-info p{font-size:.84rem;line-height:1.35}.arrow{flex:none;font-size:1.2rem;color:var(--teal);font-weight:750}
+.about{background:#0d1c30;color:white;padding:80px 0}.about-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:50px;align-items:center}.about img{aspect-ratio:1.5;object-fit:cover;border-radius:var(--radius)}.about .eyebrow{color:#5af0ed}.about p{color:#c4d0db;font-size:1.04rem;margin-top:17px}.about .btn{margin-top:24px}
+.faq{padding:72px 0}.faq-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:50px;align-items:start}.faq-intro p{margin-top:15px}.questions{border-top:1px solid var(--line)}details{padding:0;border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:650;padding:18px 34px 18px 0;list-style:none;position:relative;line-height:1.4}summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:4px;top:15px;font-size:1.3rem;color:var(--teal)}details[open] summary::after{content:"−"}details p{padding:0 24px 20px 0;font-size:.95rem}
+.contact{background:#e9f5f6;padding:84px 0}.contact-grid{display:grid;grid-template-columns:.86fr 1.14fr;gap:50px;align-items:start}.contact-copy{padding:16px 0}.contact-copy h2{max-width:530px}.contact-copy p{margin-top:18px;font-size:1.05rem;max-width:430px}.address{border-top:1px solid #c5dfe0;margin-top:31px;padding-top:24px;display:flex;gap:12px;color:var(--ink)}.address .pin{font-size:1.1rem;line-height:1.6;color:var(--teal)}.address strong{display:block;font-size:.86rem;text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px}.address address{font-style:normal;color:var(--muted);line-height:1.65}
+form{background:white;border-radius:22px;border:1px solid #dae8eb;box-shadow:var(--shadow);padding:29px;display:grid;gap:17px;min-width:0}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:7px;min-width:0}label{font-size:.88rem;font-weight:700;color:var(--ink)}label span{font-weight:450;color:var(--muted)}
+input,select,textarea{width:100%;min-width:0;border-radius:9px;border:1px solid #d1dce0;background:#fcfdfd;color:var(--ink);padding:12px 13px;outline-offset:2px;font-size:1rem}select,input{min-height:49px}textarea{resize:vertical;min-height:112px}input:focus,select:focus,textarea:focus{border-color:var(--teal);outline:2px solid #00b4b420}.form-explainer{color:#667484;font-size:.77rem;line-height:1.45}.form-explainer a{text-decoration:underline;color:var(--teal)}.form-submit{width:100%;min-height:54px}.form-status{font-size:.86rem;color:var(--teal)}.form-status:empty{display:none}.hp{display:none!important}
+footer{background:var(--navy);color:white;padding:31px 0}.footer-row{display:flex;align-items:center;justify-content:space-between;gap:25px;flex-wrap:wrap}.footer-row .brand{font-size:1.5rem}.footer-row .mark{background:#1b3149;width:38px;height:38px}.footer-row .brand-text span{color:#62eeed}.footer-address{color:#c2ccd8;font-size:.87rem}.copyright{color:#9fb0c1;font-size:.78rem}
+@media(max-width:1060px){.nav-links{gap:16px}.nav{gap:16px}.hero-grid{gap:35px}.plans-grid{gap:13px}.plan{padding:25px 19px}.plan h3{font-size:1.38rem}.section-header{align-items:flex-start}.section-header>p{max-width:320px}}
+@media(max-width:880px){.wrap{width:calc(100% - 42px)}.nav{min-height:68px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px 21px 18px;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}.nav-links.open{display:flex}.nav-links a{padding:12px 10px}.nav>.btn{margin-left:auto;padding:11px 15px;min-height:42px}.hero-grid{grid-template-columns:1fr 1fr;gap:24px}.hero h1{font-size:clamp(2.45rem,5.7vw,3.4rem)}.hero-media:before{right:-7px}.hero-media img{height:340px}.hero-note{left:-8px;font-size:.83rem;padding:12px}.service{padding:22px}.plans-grid{grid-template-columns:1fr 1fr}.plan h3,.plan p{min-height:0}.portfolio-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about-grid,.contact-grid{gap:30px}.faq-grid{gap:32px}section{padding:65px 0}}
+@media(max-width:650px){html{scroll-padding-top:76px}.wrap{width:calc(100% - 32px)}.nav{gap:9px;min-height:64px}.brand{font-size:1.45rem;gap:7px}.mark{width:34px;height:34px;border-radius:9px;transform:scale(.93)}.mark i{bottom:8px;width:5px}.mark i:nth-child(1){left:7px;height:9px}.mark i:nth-child(2){left:14px;height:15px}.mark i:nth-child(3){left:21px;height:22px}.nav>.btn{font-size:.75rem;padding:9px 11px}.menu-toggle{padding:5px 9px;font-size:1.17rem;min-width:39px;min-height:40px}.hero{padding:42px 0 33px}.hero-grid,.about-grid,.contact-grid,.faq-grid{grid-template-columns:1fr;gap:26px}.hero h1{font-size:clamp(2.45rem,10vw,3.55rem);margin-bottom:16px}.hero .lead{font-size:1rem}.hero-actions{margin-top:23px;gap:9px}.hero-actions .btn{padding:12px 15px;font-size:.9rem}.hero-media{padding:8px 5px 19px 0}.hero-media img{height:260px}.hero-media:before{inset:0 0 9px 8px}.hero-note{left:8px;bottom:0}.path{grid-template-columns:1fr;gap:15px;margin-top:29px;padding-top:19px}.path div{gap:11px}.path small{font-size:.86rem}.section-header{display:block;margin-bottom:26px}.section-header>p{margin-top:13px;max-width:none}section,.about,.faq,.contact{padding:49px 0}.services-grid,.plans-grid,.portfolio-grid{grid-template-columns:1fr;gap:14px}.service,.plan{padding:23px}.service-icon{margin-bottom:15px}.plan h3{font-size:1.48rem}.plan p{min-height:auto}.plan-price{margin-bottom:14px}.plan ul{margin-bottom:14px}.project .cover{aspect-ratio:1.52}.project-info{padding:16px 18px}.about img{order:2}.about p{font-size:1rem}.contact-copy{padding:0}.form-row{grid-template-columns:1fr;gap:17px}form{padding:20px;gap:17px;border-radius:17px}.footer-row{align-items:flex-start;flex-direction:column;gap:14px}}
+@media(max-width:355px){.brand{font-size:1.26rem}.nav>.btn{padding:8px;font-size:.69rem}.nav{gap:5px}.wrap{width:calc(100% - 24px)}.hero-actions{flex-direction:column;align-items:stretch}.hero h1{font-size:2.35rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
-    <style>
-        /* Paleta de Colores y Variables */
-        :root {
-            --primary-bg: #0a0e17; /* Azul Noche Premium */
-            --secondary-bg: #111827; /* Gris Azulado Oscuro */
-            --accent: #00f2fe; /* Cian Eléctrico */
-            --accent-hover: #4facfe; /* Azul Suave */
-            --text-main: #e5e7eb;
-            --text-muted: #9ca3af;
-            --white: #ffffff;
-            --font-main: 'Poppins', sans-serif; /* Requiere importar o usar genérica */
-            --shadow-card: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
-        }
-
-        /* Reset y Estilos Básicos */
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fallback fino */
-            background-color: var(--primary-bg);
-            color: var(--text-main);
-            line-height: 1.6;
-            scroll-behavior: smooth;
-        }
-        a { text-decoration: none; color: inherit; transition: 0.3s; }
-        ul { list-style: none; }
-        img { max-width: 100%; display: block; }
-        .container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-        .section-title { font-size: 2.5rem; color: var(--white); text-align: center; margin-bottom: 1rem; }
-        .section-subtitle { text-align: center; color: var(--accent); font-weight: bold; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 4rem; display: block;}
-        span.highlight { color: var(--accent); }
-
-        /* Botones */
-        .btn {
-            display: inline-block;
-            padding: 12px 30px;
-            border-radius: 5px;
-            font-weight: bold;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: 0.3s ease-in-out;
-            border: none;
-        }
-        .btn-accent {
-            background: linear-gradient(45deg, var(--accent), var(--accent-hover));
-            color: var(--primary-bg);
-        }
-        .btn-accent:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,242,254,0.4); }
-
-        /* --- Header & Nav --- */
-        header {
-            background-color: rgba(17, 24, 39, 0.9);
-            padding: 15px 0;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-        }
-        nav { display: flex; justify-content: space-between; align-items: center; }
-        .logo img { height: 50px; border-radius: 4px; } 
-        .nav-links { display: flex; gap: 30px; }
-        .nav-links a { font-size: 0.9rem; font-weight: 500; text-transform: uppercase; color: var(--text-main); }
-        .nav-links a:hover, .nav-links a.active { color: var(--accent); }
-
-        /* --- Hero Slider --- */
-        .hero { margin-top: 80px; position: relative; overflow: hidden; height: 85vh; }
-        .slider-container { display: flex; transition: transform 0.7s ease-in-out; height: 100%; }
-        .slide { min-width: 100%; position: relative; display: flex; align-items: center; }
-        
-        /* Imágenes de Slider conceptuales integradas como background desde Unsplash */
-        .slide-1 { background: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat; } 
-        .slide-2 { background: url('https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat; } 
-        
-        .slide-overlay {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(to right, rgba(10, 14, 23, 0.95), rgba(10, 14, 23, 0.4));
-        }
-        .slide-content { position: relative; z-index: 10; color: var(--white); max-width: 600px; padding-left: 50px; }
-        .slide-content h2 { font-size: 3.5rem; line-height: 1.2; margin-bottom: 20px; }
-        .slide-content p { font-size: 1.2rem; color: var(--text-main); margin-bottom: 30px; }
-
-        /* --- Servicios --- */
-        .servicios { padding: 100px 0; background-color: var(--secondary-bg); }
-        .servicios-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
-        .servicio-card {
-            background-color: var(--primary-bg);
-            padding: 40px;
-            border-radius: 10px;
-            border: 1px solid rgba(255,255,255,0.03);
-            transition: 0.3s;
-            text-align: center;
-        }
-        .servicio-card:hover { border-color: var(--accent); transform: translateY(-5px); }
-        .servicio-icon { font-size: 3rem; color: var(--accent); margin-bottom: 20px; }
-        .servicio-card h3 { color: var(--white); margin-bottom: 15px; font-size: 1.5rem; }
-        .servicio-card p { color: var(--text-muted); font-size: 0.95rem; }
-
-        /* --- Planes de Precios --- */
-        .planes { padding: 100px 0; background-color: var(--primary-bg); }
-        .planes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; align-items: start; }
-        .plan-card {
-            background-color: var(--secondary-bg);
-            padding: 50px 40px;
-            border-radius: 15px;
-            border: 1px solid rgba(255,255,255,0.05);
-            position: relative;
-            transition: 0.3s;
-        }
-        .plan-card.featured { border: 2px solid var(--accent); box-shadow: 0 0 20px rgba(0,242,254,0.15); }
-        .plan-badge {
-            position: absolute; top: -15px; right: 20px;
-            background: var(--accent); color: var(--primary-bg);
-            padding: 5px 15px; border-radius: 20px; font-weight: bold; font-size: 0.8rem; text-transform: uppercase;
-        }
-        .plan-card h3 { color: var(--white); font-size: 1.6rem; margin-bottom: 10px; }
-        .plan-desc { color: var(--text-muted); margin-bottom: 30px; font-size: 0.9rem; min-height: 50px;}
-        .plan-price { margin-bottom: 30px; }
-        .price-old { text-decoration: line-through; color: var(--text-muted); font-size: 1.2rem; }
-        .price-new { color: var(--accent); font-size: 2.8rem; font-weight: bold; line-height: 1; }
-        .price-new span { font-size: 1rem; color: var(--text-main); font-weight: normal;}
-
-        .plan-features { border-top: 1px solid rgba(255,255,255,0.05); padding-top: 30px; margin-bottom: 40px; }
-        .plan-features li { color: var(--text-main); margin-bottom: 15px; display: flex; align-items: center; font-size: 0.95rem; }
-        .plan-features li::before { content: '✓'; color: var(--accent); margin-right: 10px; font-weight: bold; }
-        .plan-features li.not-included { color: var(--text-muted); opacity: 0.7; }
-        .plan-features li.not-included::before { content: '✕'; color: #ef4444; }
-
-        .price-disclaimer {
-            grid-column: 1 / -1; margin-top: 50px;
-            background-color: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; color: #fca5a5;
-            padding: 20px; border-radius: 8px; text-align: center; font-size: 0.9rem;
-        }
-
-        /* --- Portafolio --- */
-        .portafolio { padding: 100px 0; background-color: var(--secondary-bg); }
-        .portafolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-        .portfolio-item {
-            position: relative; overflow: hidden; border-radius: 8px;
-            height: 250px; border: 1px solid rgba(255,255,255,0.05);
-        }
-        .portfolio-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
-        .portfolio-overlay {
-            position: absolute; bottom: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(to top, rgba(10, 14, 23, 0.9), transparent);
-            display: flex; flex-direction: column; justify-content: flex-end;
-            padding: 20px; opacity: 0; transition: 0.3s;
-        }
-        .portfolio-item:hover img { transform: scale(1.1); }
-        .portfolio-item:hover .portfolio-overlay { opacity: 1; }
-        .portfolio-overlay h4 { color: var(--white); font-size: 1.2rem; margin-bottom: 5px; }
-        .portfolio-overlay p { color: var(--accent); font-size: 0.8rem; text-transform: uppercase; }
-
-        /* --- Nosotros --- */
-        .nosotros { padding: 100px 0; background-color: var(--primary-bg); }
-        .nosotros-content { display: flex; align-items: center; gap: 50px; }
-        .nosotros-text { flex: 1; }
-        .nosotros-text p { color: var(--text-main); font-size: 1.1rem; margin-bottom: 20px; }
-        .nosotros-image { flex: 1; border-radius: 10px; overflow: hidden; border: 2px solid var(--accent); box-shadow: var(--shadow-card);}
-
-        /* --- Blog SEO Accordion --- */
-        .blog { padding: 100px 0; background-color: var(--secondary-bg); }
-        .accordion-item {
-            background-color: var(--primary-bg); margin-bottom: 15px;
-            border-radius: 5px; border: 1px solid rgba(255,255,255,0.03); overflow: hidden;
-        }
-        .accordion-header {
-            padding: 20px; color: var(--white); cursor: pointer;
-            display: flex; justify-content: space-between; align-items: center;
-            font-weight: bold; transition: 0.3s;
-        }
-        .accordion-header:hover { background-color: rgba(255,255,255,0.02); }
-        .accordion-icon {
-            transition: transform 0.3s; color: var(--accent); font-size: 1.2rem;
-        }
-        .accordion-content {
-            max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out;
-            padding: 0 20px; color: var(--text-muted); font-size: 0.95rem;
-        }
-        .accordion-item.active .accordion-content { padding: 20px; border-top: 1px solid rgba(255,255,255,0.03); }
-        .accordion-item.active .accordion-icon { transform: rotate(180deg); }
-
-        /* --- Footer & Contacto --- */
-        footer { padding: 80px 0 30px; background-color: #05070b; border-top: 1px solid rgba(255,255,255,0.05); color: var(--text-muted); }
-        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 50px; }
-        .footer-logo img { height: 40px; margin-bottom: 20px; border-radius: 4px; }
-        .footer-col h4 { color: var(--white); margin-bottom: 20px; text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px; }
-        .footer-contact li { margin-bottom: 15px; display: flex; align-items: flex-start; gap: 10px; }
-        .icon-loc { color: var(--accent); }
-        .whatsapp-link { color: #25d366; font-weight: bold; font-size: 1.1rem; }
-        .whatsapp-link:hover { color: var(--white); }
-        .footer-bottom { text-align: center; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.03); font-size: 0.8rem; }
-
-        /* Responsividad */
-        @media (max-width: 768px) {
-            .section-title { font-size: 2rem; }
-            .slide-content { padding-left: 20px; padding-right: 20px; text-align: center; margin: 0 auto;}
-            .slide-content h2 { font-size: 2.2rem; }
-            .nav-links { display: none; }
-            .nosotros-content { flex-direction: column; text-align: center; }
-        }
-    </style>
+/* Ajustes de proporción y legibilidad. */
+.nav-cta{gap:4px;white-space:nowrap}
+.hero-media img{object-position:center;aspect-ratio:1.5}
+.service{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:23px 25px}
+.service-icon{width:44px;height:44px;font-size:1.35rem;margin-bottom:16px;border-radius:11px}
+.service h3{font-size:1.22rem;line-height:1.23;margin-bottom:9px}
+.service p{margin-bottom:15px}.service .text-link{margin-top:auto}
+.project .cover{aspect-ratio:1.52;object-fit:contain;background:#eef2f5}
+.project-info{min-height:87px}.project-info h3{overflow-wrap:anywhere}.project-info>div{min-width:0}
+.plan-price .amount{font-variant-numeric:tabular-nums}
+.contact-grid>*{min-width:0}
+@media (min-width:651px) and (max-width:880px){.plans-grid>.plan:last-child{grid-column:1/-1;width:calc((100% - 13px)/2);justify-self:center}}
+@media (max-width:880px){.services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-cta-extra{display:none}.nav-cta{padding-inline:14px!important}}
+@media (max-width:650px){.services-grid{grid-template-columns:minmax(0,1fr)}.service{padding:20px}.service-icon{margin-bottom:12px}.service .text-link{margin-top:0}.project-info{min-height:77px}.hero-note{max-width:calc(100% - 16px)}.hero-media img{height:auto;aspect-ratio:1.5}.hero-grid>*{min-width:0}}
+@media (max-width:355px){.nav-cta>span[aria-hidden]{display:none}.nav-cta{padding-inline:9px!important}.nav .brand{font-size:1.26rem}.nav>.menu-toggle{min-width:40px}}
+</style>
 </head>
 <body>
-
-    <header>
-        <div class="container">
-            <nav>
-                <a href="#" class="logo">
-                    <img src="https://via.placeholder.com/200x60/111827/00f2fe?text=Web%2B+Digital" alt="Web+ Digital Solutions Logo">
-                </a>
-                <ul class="nav-links">
-                    <li><a href="#inicio" class="active">Inicio</a></li>
-                    <li><a href="#planes">Planes</a></li>
-                    <li><a href="#portafolio">Portafolio</a></li>
-                    <li><a href="#nosotros">Nosotros</a></li>
-                    <li><a href="#blog">Blog</a></li>
-                    <li><a href="#contacto">Contacto</a></li>
-                </ul>
-                <a href="https://wa.me/50762464619" class="btn btn-accent btn-sm">Cotizar Ahora</a>
-            </nav>
-        </div>
-    </header>
-
-    <section id="inicio" class="hero">
-        <div class="slider-container" id="slider">
-            <div class="slide slide-1">
-                <div class="slide-overlay"></div>
-                <div class="container slide-content">
-                    <h2>Diseño Web de <span class="highlight">Alto Impacto</span></h2>
-                    <p>Creamos tu carta de presentación digital. Sitios modernos, responsivos y enfocados en convertir visitantes en clientes en Panamá.</p>
-                    <a href="#planes" class="btn btn-accent">Ver Planes Web</a>
-                </div>
-            </div>
-            <div class="slide slide-2">
-                <div class="slide-overlay"></div>
-                <div class="container slide-content">
-                    <h2>Domina tu <span class="highlight">Mercado Local</span></h2>
-                    <p>Aparece en Google Maps, Waze y buscadores. Configuramos tu presencia para que los clientes en Panamá te encuentren primero.</p>
-                    <a href="#planes" class="btn btn-accent">Impulsar mi Negocio</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="servicios">
-        <div class="container">
-            <h2 class="section-title">Soluciones Digitales Integrales</h2>
-            <p class="section-subtitle">Lo que hacemos por tu empresa</p>
-            
-            <div class="servicios-grid">
-                <div class="servicio-card">
-                    <div class="servicio-icon">🌐</div>
-                    <h3>Sitios Web</h3>
-                    <p>Desde Landings informativos hasta portales corporativos avanzados con sesiones de usuario.</p>
-                </div>
-                <div class="servicio-card">
-                    <div class="servicio-icon">📍</div>
-                    <h3>Local SEO</h3>
-                    <p>Apertura de negocio en Google, ubicación en Maps, Waze y plataformas de transporte.</p>
-                </div>
-                <div class="servicio-card">
-                    <div class="servicio-icon">⚙️</div>
-                    <h3>Sistemas a Medida</h3>
-                    <p>Desarrollo de CRMs y herramientas digitales para agilizar los procesos internos de tu empresa.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="planes" class="planes">
-        <div class="container">
-            <h2 class="section-title">Nuestros <span class="highlight">Planes Especiales</span></h2>
-            <p class="section-subtitle">Potencia tu inversión digital</p>
-
-            <div class="planes-grid">
-                
-                <div class="plan-card">
-                    <h3>Plan Inicial de SEO y Redes</h3>
-                    <p class="plan-desc">Gestión continua para mantener tu presencia online activa y posicionada.</p>
-                    <div class="plan-price">
-                        <span class="price-new"><span style="font-size: 1.2rem; color: var(--text-muted)">Desde</span> $350 <span>/mes</span></span>
-                    </div>
-                    <ul class="plan-features">
-                        <li>Mantenimiento Web (SEO Continuo)</li>
-                        <li>Cambios y actualizaciones leves</li>
-                        <li>Apertura de negocio y perfil en Google</li>
-                        <li>Configuración de redes sociales (2 cuentas)</li>
-                        <li>4 campañas al mes en redes sociales</li>
-                    </ul>
-                    <a href="https://wa.me/50762464619?text=Hola,%20me%20interesa%20el%20Plan%20Inicial%20de%20SEO%20y%20Redes" class="btn btn-accent">Solicitar Plan</a>
-                </div>
-
-                <div class="plan-card featured">
-                    <div class="plan-badge">Popular</div>
-                    <h3>Plan Sitio Web (3 Secciones)</h3>
-                    <p class="plan-desc">Estructura web corporativa completa con todo lo necesario para destacar.</p>
-                    <div class="plan-price">
-                        <span class="price-new">$699 <span>/pago único</span></span>
-                    </div>
-                    <ul class="plan-features">
-                        <li>Diseño de Sitio Web con hasta 3 secciones internas</li>
-                        <li>Renovación anual de hosting y dominio INCLUIDA el primer año</li>
-                        <li>Apertura de negocio y ubicación en Google Maps</li>
-                        <li>Configuración y enlace a redes sociales</li>
-                        <li>Integración de botón de WhatsApp</li>
-                        <li>Diseño 100% responsivo para móviles</li>
-                    </ul>
-                    <a href="https://wa.me/50762464619?text=Hola,%20me%20interesa%20el%20Plan%20Sitio%20Web%20de%203%20Secciones" class="btn btn-accent">Solicitar Plan Pro</a>
-                </div>
-
-                <div class="plan-card">
-                    <h3>Plan E-Commerce / Tienda</h3>
-                    <p class="plan-desc">Lleva tus productos al mundo digital con una tienda en línea automatizada.</p>
-                    <div class="plan-price">
-                        <span class="price-new"><span style="font-size: 1.2rem; color: var(--text-muted)">Desde</span> $899 <span>/pago único</span></span>
-                    </div>
-                    <ul class="plan-features">
-                        <li>Tienda Online completa (Carrito de Compras)</li>
-                        <li>Carga de hasta 20 productos iniciales</li>
-                        <li>Integración de Pasarela de Pagos (Tarjeta / Yappy)</li>
-                        <li>Gestor de inventario y panel autoadministrable</li>
-                        <li>Renovación anual INCLUIDA el primer año</li>
-                    </ul>
-                    <a href="https://wa.me/50762464619?text=Hola,%20me%20interesa%20el%20Plan%20E-Commerce" class="btn btn-accent">Solicitar Tienda</a>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <section id="portafolio" class="portafolio">
-        <div class="container">
-            <h2 class="section-title">Casos de Éxito</h2>
-            <p class="section-subtitle">Proyectos que hablan por nosotros</p>
-
-            <div class="portafolio-grid">
-                <a href="https://figurarostro.life/" target="_blank" class="portfolio-item">
-                    <img src="https://via.placeholder.com/400x250/111827/00f2fe?text=FiguraRostro" alt="Portafolio FiguraRostro">
-                    <div class="portfolio-overlay">
-                        <h4>Figura Rostro</h4>
-                        <p>Clínica Estética | Sitio Informativo</p>
-                    </div>
-                </a>
-                <a href="https://motorplus.vercel.app/" target="_blank" class="portfolio-item">
-                    <img src="https://via.placeholder.com/400x250/111827/00f2fe?text=MotorPlus" alt="Portafolio MotorPlus">
-                    <div class="portfolio-overlay">
-                        <h4>MotorPlus</h4>
-                        <p>Automotriz | Landing Page</p>
-                    </div>
-                </a>
-                <a href="https://decorativo-landing.vercel.app/" target="_blank" class="portfolio-item">
-                    <img src="https://via.placeholder.com/400x250/111827/00f2fe?text=Decorativo" alt="Portafolio Decorativo">
-                    <div class="portfolio-overlay">
-                        <h4>Decorativo</h4>
-                        <p>Diseño Interiores | Landing Page</p>
-                    </div>
-                </a>
-                 <a href="https://giftandmore.vercel.app/" target="_blank" class="portfolio-item">
-                    <img src="https://via.placeholder.com/400x250/111827/00f2fe?text=GiftMore" alt="Portafolio GiftAndMore">
-                    <div class="portfolio-overlay">
-                        <h4>Gift & More</h4>
-                        <p>E-commerce | Tienda Básica</p>
-                    </div>
-                </a>
-                 <a href="https://www.gemco.com.pa/" target="_blank" class="portfolio-item">
-                    <img src="https://via.placeholder.com/400x250/111827/00f2fe?text=GemcoPA" alt="Portafolio Gemco">
-                    <div class="portfolio-overlay">
-                        <h4>GEMCO Panamá</h4>
-                        <p>Industrial | Sitio Corporativo</p>
-                    </div>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <section id="nosotros" class="nosotros">
-        <div class="container noi-content">
-            <div class="nosotros-content">
-                <div class="nosotros-text">
-                    <h2 class="section-title" style="text-align: left;">Nuestra Trayectoria</h2>
-                    <p class="section-subtitle" style="text-align: left;">Expertos digitales a tu servicio</p>
-                    <p>Desde 2017 trabajando de la mano con empresas reconocidas en Panamá y algunos proyectos internacionales.</p>
-                    <p>Estamos enfocados en brindar soluciones a emprendedores y empresas que requieren llegar a más clientes y mostrar su carta de presentación con sitios web y herramientas digitales que ayuden a agilizar sus procesos.</p>
-                    <a href="#contacto" class="btn btn-accent">Contactar un Experto</a>
-                </div>
-                <div class="nosotros-image">
-                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="Web+ Trayectoria y Sistemas">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="blog" class="blog">
-        <div class="container">
-            <h2 class="section-title">Actualidad y <span class="highlight">Consejos Digitales</span></h2>
-            <p class="section-subtitle">Mejora tu presencia online en Panamá</p>
-
-            <div class="accordion">
-                <div class="accordion-item">
-                    <div class="accordion-header">
-                        ¿Por qué tu negocio en Panamá NECESITA estar en Google Maps?
-                        <span class="accordion-icon">▼</span>
-                    </div>
-                    <div class="accordion-content">
-                        <p>Aparecer en Google Maps no es opcional, es vital para el SEO local. La mayoría de las búsquedas de servicios hoy en día incluyen "cerca de mí". Si tu negocio no tiene una ficha optimizada, estás regalando clientes a tu competencia que sí aparece en el mapa. Configuramos tu ubicación y optimizamos tu perfil para máxima visibilidad.</p>
-                    </div>
-                </div>
-                <div class="accordion-item">
-                    <div class="accordion-header">
-                        El impacto de un Sitio Web Corporativo en la confianza del cliente.
-                        <span class="accordion-icon">▼</span>
-                    </div>
-                    <div class="accordion-content">
-                        <p>Tu sitio web es tu oficina 24/7. Un diseño profesional, rápido y seguro genera confianza inmediata. En Web+ nos aseguramos de que tu carta de presentación digital refleje la calidad real de tus servicios, ayudando a cerrar ventas incluso antes del primer contacto.</p>
-                    </div>
-                </div>
-                 <div class="accordion-item">
-                    <div class="accordion-header">
-                        Landing Page vs. Sitio Web Completo: ¿Cuál elegir?
-                        <span class="accordion-icon">▼</span>
-                    </div>
-                    <div class="accordion-content">
-                        <p>Depende de tu objetivo. Si buscas promocionar un servicio específico o lanzar una campaña de publicidad (ej. Google Ads), una Landing Page optimizada para conversión es lo ideal. Si necesitas mostrar todo tu catálogo, historia y tener sesiones de usuario, un sitio web completo es la mejor inversión a largo plazo.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer id="contacto">
-        <div class="container">
-            <div class="footer-grid">
-                
-                <div class="footer-col footer-logo">
-                    <img src="https://via.placeholder.com/200x60/111827/00f2fe?text=Web%2B+Digital" alt="Web+ Logo Footer">
-                    <p>Soluciones digitales premium en Panamá. Diseño web, SEO y Sistemas desde 2017.</p>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Navegación</h4>
-                    <ul>
-                        <li><a href="#inicio">Inicio</a></li>
-                        <li><a href="#planes">Planes</a></li>
-                        <li><a href="#portafolio">Portafolio</a></li>
-                        <li><a href="#blog">Blog</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Contáctanos</h4>
-                    <ul class="footer-contact">
-                        <li>
-                            <span class="icon-loc">📍</span>
-                            <span>Plaza Royal Park, Local PB15-B,<br>Panamá.</span>
-                        </li>
-                        <li>
-                            <span class="icon-phone">📞</span>
-                            <a href="tel:50762464619">6246-4619</a>
-                        </li>
-                        <li>
-                            <span class="icon-wa">💬</span>
-                            <a href="https://wa.me/50762464619" class="whatsapp-link">WhatsApp Directo</a>
-                        </li>
-                    </ul>
-                </div>
-
-            </div>
-
-            <div class="footer-bottom">
-                &copy; 2026 Web+ Digital Solutions. Todos los derechos reservados. Desarrollado en Panamá.
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        // --- Slider Lógica ---
-        const slider = document.getElementById('slider');
-        let currentSlide = 0;
-        const totalSlides = 2; // Número de slides
-
-        function nextSlide() {
-            currentSlide = (currentSlide + 1) % totalSlides;
-            slider.style.transform = `translateX(-${currentSlide * 100}%)`;
-        }
-
-        // Cambio automático cada 5 segundos
-        setInterval(nextSlide, 5000);
-
-        // --- Blog Accordion Lógica ---
-        const accordionHeaders = document.querySelectorAll('.accordion-header');
-
-        accordionHeaders.forEach(header => {
-            header.addEventListener('click', function() {
-                const item = this.parentNode;
-                const content = this.nextElementSibling;
-                
-                item.classList.toggle('active');
-
-                if (item.classList.contains('active')) {
-                    content.style.maxHeight = content.scrollHeight + "px";
-                } else {
-                    content.style.maxHeight = 0;
-                }
-            });
-        });
-    </script>
-</body>
-</html>
+<a class="skip" href="#inicio">Saltar al contenido</a>
+<header>
+ <nav class="nav wrap" aria-label="Navegación principal">
+  <a href="#inicio" class="brand" aria-label="Rango Media, inicio"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand-text">rango<span>media.</span></span></a>
+  <div id="nav-links" class="nav-links"><a href="#servicios">Servicios</a><a href="#planes">Planes</a><a href="#portafolio">Casos de éxito</a><a href="#nosotros">Nosotros</a></div>
+  <a class="btn btn-dark nav-cta" href="#contacto"><span>Cotizar</span><span class="nav-cta-extra"> proyecto</span><span aria-hidden="true">↗</span></a>
+  <button type="button" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">☰</button>
+ </nav>
+</header>
+<main id="inicio">
+<section class="hero" aria-labelledby="hero-title">
+ <div class="wrap">
+  <div class="hero-grid">
+   <div><span class="eyebrow">Diseño web · Marketing digital · Panamá</span><h1 id="hero-title">Internet es una <em>oportunidad de venta.</em></h1><p class="lead">Haz que tus clientes te encuentren, recibe sus solicitudes y atiéndelas a tiempo. Creamos la presencia digital y las herramientas que tu negocio necesita para convertir oportunidades en ventas.</p>
+    <div class="hero-actions"><a class="btn btn-main" href="#contacto">Solicitar mi propuesta <span aria-hidden="true">↗</span></a><a class="btn btn-light" href="#portafolio">Ver nuestros proyectos</a></div>
+   </div>
+   <div class="hero-media"><img src="assets/hero.jpg" alt="Espacio de trabajo digital con laptop y código de desarrollo web" fetchpriority="high" width="1100" height="732"><div class="hero-note"><span class="dot" aria-hidden="true"></span> Tu negocio, conectado al mundo</div></div>
+  </div>
+  <div class="path">
+   <div><span class="path-icon" aria-hidden="true">↗</span><div><b>Hazte visible</b><small>Una presencia profesional que sea fácil de encontrar.</small></div></div>
+   <div><span class="path-icon" aria-hidden="true">↳</span><div><b>Recibe solicitudes</b><small>Facilita que nuevos clientes te contacten.</small></div></div>
+   <div><span class="path-icon" aria-hidden="true">✓</span><div><b>Responde a tiempo</b><small>Convierte el interés en oportunidades reales.</small></div></div>
+  </div>
+ </div>
+</section>
+<section id="servicios" aria-labelledby="servicios-title">
+ <div class="wrap"><div class="section-header"><div><span class="eyebrow">Nuestros servicios</span><h2 id="servicios-title">Soluciones digitales para crecer.</h2></div><p>Diseñamos herramientas que presentan tu empresa y facilitan el contacto con tus clientes.</p></div>
+  <div class="services-grid">
+   <article class="service"><span class="service-icon" aria-hidden="true">▣</span><h3>Diseño y modernización web</h3><p>Landing pages, sitios web corporativos y renovación de páginas existentes. Adaptables a celulares y computadoras.</p><a class="text-link" href="#contacto" data-service="Diseño web / landing page">Solicitar diseño <span aria-hidden="true">↗</span></a></article>
+   <article class="service"><span class="service-icon" aria-hidden="true">▤</span><h3>Tiendas y catálogos digitales</h3><p>Presenta tus productos en un catálogo comercial o vende online con una tienda a la medida.</p><a class="text-link" href="#contacto" data-service="E-commerce / tienda online">Crear mi tienda <span aria-hidden="true">↗</span></a></article>
+   <article class="service"><span class="service-icon" aria-hidden="true">◎</span><h3>Posicionamiento y presencia local</h3><p>Optimización SEO, Google, Google Maps y Waze para que más clientes puedan encontrar tu negocio.</p><a class="text-link" href="#contacto" data-service="SEO y redes sociales">Mejorar mi visibilidad <span aria-hidden="true">↗</span></a></article>
+   <article class="service"><span class="service-icon" aria-hidden="true">◉</span><h3>Configuración de redes sociales</h3><p>Organizamos tus perfiles y vinculamos tus canales para que tu marca tenga una presencia coherente.</p><a class="text-link" href="#contacto" data-service="SEO y redes sociales">Consultar redes <span aria-hidden="true">↗</span></a></article>
+   <article class="service"><span class="service-icon" aria-hidden="true">⌘</span><h3>Reservas y sistemas a medida</h3><p>Sistemas de reservas, formularios y herramientas de administración para tu operación.</p><a class="text-link" href="#contacto" data-service="Sistemas de reservas">Consultar mi sistema <span aria-hidden="true">↗</span></a></article>
+   <article class="service"><span class="service-icon" aria-hidden="true">↗</span><h3>CRM y automatización</h3><p>Organiza clientes, mejora el seguimiento de solicitudes y automatiza procesos de tu negocio.</p><a class="text-link" href="#contacto" data-service="CRM y automatización">Consultar automatización <span aria-hidden="true">↗</span></a></article>
+  </div>
+ </div>
+</section>
+<section id="planes" class="plans">
+ <div class="wrap"><div class="section-header"><div><span class="eyebrow">Planes comerciales</span><h2>Elige cómo empezar.</h2></div><p>Tres alternativas para impulsar tu negocio, con el alcance final definido en tu propuesta.</p></div>
+  <div class="plans-grid">
+   <article class="plan"><h3>SEO y redes sociales</h3><p>Gestión continua de tu presencia digital.</p><div class="plan-price"><span class="prefix">Desde</span><span class="amount">$350</span><span class="suffix">/ mes</span></div><ul><li>Mantenimiento web y optimización SEO continua</li><li>Cambios y actualizaciones leves</li><li>Creación del perfil de negocio en Google</li><li>Configuración de dos redes sociales</li><li>Cuatro campañas mensuales en redes</li></ul><a href="#contacto" class="btn btn-outline" data-service="SEO y redes sociales">Solicitar plan</a></article>
+   <article class="plan featured"><h3>Sitio web profesional</h3><p>Tu carta de presentación comercial, lista para captar solicitudes.</p><div class="plan-price"><span class="amount">$699</span><span class="suffix">/ pago único</span></div><ul><li>Diseño de sitio web de hasta tres secciones</li><li>Hosting y dominio incluidos el primer año</li><li>Perfil de negocio y ubicación en Google Maps</li><li>Configuración y enlace a redes sociales</li><li>Integración de botón de WhatsApp para tu negocio</li><li>Diseño adaptable a dispositivos móviles</li></ul><a href="#contacto" class="btn btn-main" data-service="Sitio web profesional">Solicitar sitio web <span aria-hidden="true">↗</span></a></article>
+   <article class="plan"><h3>E-commerce y tienda online</h3><p>Tu catálogo convertido en una tienda online.</p><div class="plan-price"><span class="prefix">Desde</span><span class="amount">$899</span><span class="suffix">/ pago único</span></div><ul><li>Tienda online con carrito de compras</li><li>Carga inicial de hasta 20 productos</li><li>Integración de pagos con tarjeta o Yappy, según proveedor</li><li>Gestión de inventario y panel administrativo</li><li>Hosting y dominio incluidos el primer año</li></ul><a href="#contacto" class="btn btn-outline" data-service="E-commerce / tienda online">Solicitar tienda</a></article>
+  </div><p class="plan-note">Importes en USD. Las funciones adicionales y los costos de servicios externos se detallan en la cotización según las necesidades del proyecto.</p>
+ </div>
+</section>
+<section id="portafolio">
+ <div class="wrap"><div class="section-header"><div><span class="eyebrow">Casos de éxito</span><h2>Proyectos que hablan por nosotros.</h2></div><p>Soluciones para distintos sectores, desde vitrinas comerciales hasta plataformas de anuncios.</p></div>
+  <div class="portfolio-grid">
+   <a class="project" href="https://www.panavisos.com/" target="_blank" rel="noopener noreferrer"><div class="window" aria-hidden="true"><i></i><i></i><i></i><span class="domain">panavisos.com</span></div><img class="cover" src="assets/panavisos.jpg" alt="Captura de la portada de PanAvisos" width="1348" height="926" loading="lazy"><div class="project-info"><div><h3>PanAvisos</h3><p>Marketplace y clasificados de Panamá</p></div><span class="arrow" aria-hidden="true">↗</span></div></a>
+   <a class="project" href="https://motorplus.vercel.app/" target="_blank" rel="noopener noreferrer"><div class="window" aria-hidden="true"><i></i><i></i><i></i><span class="domain">motorplus.vercel.app</span></div><img class="cover" src="assets/motorplus.jpg" alt="Captura de la portada de Motor Plus" width="1348" height="926" loading="lazy"><div class="project-info"><div><h3>Motor Plus</h3><p>Automotriz · Web corporativa y catálogo</p></div><span class="arrow" aria-hidden="true">↗</span></div></a>
+   <a class="project" href="https://giftandmore.vercel.app/" target="_blank" rel="noopener noreferrer"><div class="window" aria-hidden="true"><i></i><i></i><i></i><span class="domain">giftandmore.vercel.app</span></div><img class="cover" src="assets/giftandmore.jpg" alt="Captura de la portada de Gift & More" width="1348" height="926" loading="lazy"><div class="project-info"><div><h3>Gift &amp; More</h3><p>Regalos y eventos · Catálogo comercial</p></div><span class="arrow" aria-hidden="true">↗</span></div></a>
+   <a class="project" href="https://www.gemco.com.pa/" target="_blank" rel="noopener noreferrer"><div class="window" aria-hidden="true"><i></i><i></i><i></i><span class="domain">gemco.com.pa</span></div><img class="cover" src="assets/gemco.jpg" alt="Captura de la portada de GEMCO Panamá" width="1348" height="926" loading="lazy"><div class="project-info"><div><h3>GEMCO Panamá</h3><p>Sector industrial · Sitio corporativo</p></div><span class="arrow" aria-hidden="true">↗</span></div></a>
+   <a class="project" href="https://decorativo-landing.vercel.app/" target="_blank" rel="noopener noreferrer"><div class="window" aria-hidden="true"><i></i><i></i><i></i><span class="domain">decorativo-landing.vercel.app</span></div><img class="cover" src="assets/decorativo.jpg" alt="Captura de la landing de alquiler comercial en Parque Lefevre" width="1348" height="926" loading="lazy"><div class="project-info"><div><h3>Decorativo</h3><p>Alquiler comercial · Landing promocional</p></div><span class="arrow" aria-hidden="true">↗</span></div></a>
+   <a class="project" href="https://figurarostro.life/" target="_blank" rel="noopener noreferrer"><div class="window" aria-hidden="true"><i></i><i></i><i></i><span class="domain">figurarostro.life</span></div><div class="cover placeholder" role="img" aria-label="Figura Rostro: captura de portada pendiente"><strong>Figura Rostro</strong><small>Visita el proyecto para ver su portada</small></div><div class="project-info"><div><h3>Figura Rostro</h3><p>Estética · Sitio informativo</p></div><span class="arrow" aria-hidden="true">↗</span></div></a>
+  </div>
+ </div>
+</section>
+<section id="nosotros" class="about">
+ <div class="wrap about-grid"><img src="assets/equipo.jpg" alt="Equipo colaborando en un proyecto digital, imagen ilustrativa" width="900" height="600" loading="lazy"><div><span class="eyebrow">Nuestra trayectoria · Desde 2017</span><h2>Tu aliado para llevar tu negocio al mundo digital.</h2><p>Trabajamos con empresas y emprendedores en Panamá y proyectos internacionales. Diseñamos una presencia digital alineada con la identidad y la operación de cada negocio.</p><p>Desde una página de presentación hasta herramientas que simplifican tus procesos, te ayudamos a encontrar una solución a la medida.</p><a href="#contacto" class="btn btn-main">Hablemos de tu proyecto <span aria-hidden="true">↗</span></a></div></div>
+</section>
+<section class="faq" aria-labelledby="faq-title"><div class="wrap faq-grid"><div class="faq-intro"><span class="eyebrow">Preguntas frecuentes</span><h2 id="faq-title">¿Por dónde empezar?</h2><p>Algunas respuestas para ayudarte a elegir la solución que necesitas.</p></div><div class="questions">
+<details><summary>¿Qué diferencia hay entre una landing y un sitio web completo?</summary><p>Una landing presenta una oferta o servicio con un objetivo concreto: captar contactos. Un sitio completo permite mostrar más servicios, portafolio, historia y otras funciones.</p></details>
+<details><summary>¿Pueden ayudarme a aparecer en Google Maps y Waze?</summary><p>Sí. Podemos ayudarte con la creación o actualización de tu perfil comercial y la información de ubicación de tu negocio, sujeto a las verificaciones de cada plataforma.</p></details>
+<details><summary>¿Pueden modernizar una web que ya tengo?</summary><p>Sí. Revisamos tu sitio, proponemos mejoras visuales, de navegación y funciones, y definimos el alcance antes de empezar.</p></details>
+<details><summary>¿Desarrollan sistemas personalizados?</summary><p>Podemos evaluar catálogos, reservas, administración y otros procesos. El alcance y el costo dependen de tus requerimientos.</p></details>
+</div></div></section>
+<section id="contacto" class="contact"><div class="wrap contact-grid">
+ <div class="contact-copy"><span class="eyebrow">Contacto</span><h2>Empecemos con tu idea.</h2><p>Cuéntanos qué necesitas. Revisaremos tu solicitud y nos pondremos en contacto contigo para conversar sobre tu proyecto.</p>
+  <div class="address"><span class="pin" aria-hidden="true">◎</span><div><strong>Nuestras oficinas</strong><address>Sortis Business Tower<br>Piso 20, oficina 20-A<br>Ciudad de Panamá, Panamá</address></div></div>
+ </div>
+ <!-- FormSubmit: después de publicar, realiza una prueba y confirma la activación recibida en cevenpro@gmail.com. Sin activación no se entregan normalmente las solicitudes. -->
+ <form id="solicitud" action="https://formsubmit.co/cevenpro@gmail.com" method="POST" aria-label="Formulario de solicitud de servicios">
+  <input type="hidden" name="_subject" value="Nueva solicitud de proyecto | Rango Media"><input type="hidden" name="_template" value="table">
+  <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="field"><label for="servicio">Servicio deseado</label><select id="servicio" name="Servicio" required><option value="" disabled selected>Selecciona el servicio</option><option>Diseño web / landing page</option><option>Sitio web profesional</option><option>Rediseño de sitio web</option><option>SEO y redes sociales</option><option>E-commerce / tienda online</option><option>Sistema personalizado</option><option>Sistemas de reservas</option><option>CRM y automatización</option><option>Otro / necesito asesoría</option></select></div>
+  <div class="form-row"><div class="field"><label for="nombre">Nombre</label><input id="nombre" name="Nombre" type="text" autocomplete="name" placeholder="Tu nombre" required minlength="2" maxlength="120"></div><div class="field"><label for="telefono">Teléfono</label><input id="telefono" name="Teléfono" type="tel" autocomplete="tel" inputmode="tel" placeholder="+507..." required minlength="7" maxlength="35"></div></div>
+  <div class="field"><label for="correo">Correo electrónico</label><input id="correo" name="email" type="email" autocomplete="email" placeholder="nombre@correo.com" maxlength="254" required></div>
+  <div class="field"><label for="observaciones">Observaciones <span>(opcional)</span></label><textarea id="observaciones" name="Observaciones" placeholder="Cuéntanos brevemente sobre tu negocio o el sitio web que necesitas." maxlength="3000"></textarea></div>
+  <p class="form-explainer">Usaremos tus datos para responder a tu solicitud. El envío se procesa mediante <a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer">FormSubmit</a> y puede solicitar una verificación antispam.</p>
+  <button type="submit" class="btn btn-dark form-submit">Enviar solicitud <span aria-hidden="true">↗</span></button>
+  <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+ </form>
+</div></section>
+</main>
+<footer><div class="wrap footer-row"><a href="#inicio" class="brand" aria-label="Rango Media, inicio"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand-text">rango<span>media.</span></span></a><div class="footer-address">Sortis Business Tower · Piso 20, oficina 20-A · Panamá</div><div class="copyright">© <span id="year">2026</span> Rango Media. Todos los derechos reservados.</div></div></footer>
+<script>
+(function(){
+const menu=document.querySelector('.menu-toggle'),nav=document.querySelector('#nav-links');
+function closeMenu(){nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Abrir menú');menu.textContent='☰'}
+menu.addEventListener('click',()=>{if(nav.classList.contains('open'))closeMenu();else{nav.classList.add('open');menu.setAttribute('aria-expanded','true');menu.setAttribute('aria-label','Cerrar menú');menu.textContent='×'}});
+nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!menu.contains(e.target))closeMenu()});
+const service=document.getElementById('servicio'),status=document.getElementById('form-status');
+document.querySelectorAll('[data-service]').forEach(a=>a.addEventListener('click',()=>{service.value=a.dataset.service;status.textContent='Servicio seleccionado: '+service.value+'.';}));
+const form=document.getElementById('solicitud'),name=document.getElementById('nombre'),phone=document.getElementById('telefono');
+ function validName(){name.setCustomValidity(name.value.trim().length<2?'Escribe tu nombre completo o el nombre con el que deseas que te contactemos.':'')}
+ function validPhone(){const digits=phone.value.replace(/\D/g,'');phone.setCustomValidity(!/^[+\d\s().-]+$/.test(phone.value)||digits.length<7||digits.length>15?'Introduce un teléfono válido de 7 a 15 dígitos.':'')}
+ name.addEventListener('input',validName);phone.addEventListener('input',validPhone);
+ form.addEventListener('submit',event=>{
+   validName();validPhone();
+   if(!form.checkValidity()){event.preventDefault();form.reportValidity();return}
+   if(form.elements._honey.value){event.preventDefault();status.textContent='No se pudo enviar la solicitud.';return}
+   name.value=name.value.trim();
+   status.textContent='Abriendo la verificación de envío. Completa los pasos de FormSubmit.';
+ });
+document.getElementById('year').textContent=new Date().getFullYear();
+})();
+</script>
+</body></html>
